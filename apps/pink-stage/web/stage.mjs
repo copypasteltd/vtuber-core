@@ -23,6 +23,8 @@ const actor = document.querySelector("#actor"),
   canvas = document.querySelector("#avatar"),
   status = document.querySelector("#stage-status");
 document.documentElement.classList.toggle("desktop", desktop);
+const studioPreview = client === "preview" && query.get("fit") === "studio";
+document.documentElement.classList.toggle("studio-preview", studioPreview);
 const endpoint = (path) =>
   path + (path.includes("?") ? "&" : "?") + "key=" + encodeURIComponent(key);
 async function post(path, value) {
@@ -219,7 +221,11 @@ function applyLayout(layout) {
   previousLayoutKey = key;
   document.body.classList.toggle("editing", !layout.locked);
   if (layout.locked) drag = null;
-  if (!desktop && !drag) {
+  if (studioPreview) {
+    actor.style.left = "0";
+    actor.style.top = "0";
+    actor.style.transform = "none";
+  } else if (!desktop && !drag) {
     actor.style.left = layout.x + "%";
     actor.style.top = layout.y + "%";
     actor.style.transform = "translate(-50%,-100%) scale(" + layout.scale + ")";
@@ -415,7 +421,8 @@ events.onopen = () => {
   if (model) status.textContent = "";
 };
 actor.addEventListener("pointerdown", (e) => {
-  if (desktop || state?.layout.locked || e.button !== 0) return;
+  if (desktop || studioPreview || state?.layout.locked || e.button !== 0)
+    return;
   drag = { x: e.clientX, y: e.clientY, start: { ...state.layout } };
   actor.setPointerCapture(e.pointerId);
 });

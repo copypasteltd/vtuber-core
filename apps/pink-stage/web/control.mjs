@@ -6,6 +6,7 @@ import { mountStudioControls } from "./studio-controls.mjs";
 import { mountModelControls } from "./model-controls.mjs";
 import { mountLazyPreview } from "./lazy-preview.mjs";
 import { fitInputSize } from "./resource-policy.mjs";
+import { mountStudioShell } from "./studio-shell.mjs";
 const $ = (s) => document.querySelector(s);
 const key = new URLSearchParams(location.search).get("key") ?? "";
 const api = (path) =>
@@ -16,6 +17,7 @@ stageURL.searchParams.set("obs", "1");
 const previewURL = new URL(stageURL);
 previewURL.searchParams.delete("obs");
 previewURL.searchParams.set("preview", "1");
+previewURL.searchParams.set("fit","studio");
 const lazyPreview = mountLazyPreview({
   frame: $("#preview"),
   toggle: $("#preview-toggle"),
@@ -23,7 +25,8 @@ const lazyPreview = mountLazyPreview({
   url: previewURL.href,
   doc: document,
 });
-$("#stage-url").textContent = stageURL.href;
+$("#stage-url").textContent =
+  "本机舞台地址已隐藏 · 点击「复制舞台地址」用于 OBS";
 let state = null,
   stream = null,
   worker = null,
@@ -47,6 +50,7 @@ let state = null,
 let captureTuning = { ...DEFAULT_TUNING },
   studio = null,
   modelControls = null,
+  studioShell = null,
   lastDetectAt = -Infinity;
 const mapper = new FaceMapper(captureTuning);
 const performanceMeter = new PerformanceMeter(() => performance.now());
@@ -90,7 +94,7 @@ const rawPreview = createRawPreview({
 function readableInputError(text) {
   const value = String(text ?? "");
   if (value.includes("Phone ADB offline or unauthorized"))
-    return "手机USB连接未就绪或调试未授权，请连接小米手机并允许USB调试。";
+    return "手机USB连接未就绪或调试未授权，请连接手机并允许 USB 调试。";
   if (value.includes("Phone rear preview failed to start"))
     return "后摄预览启动失败，请检查USB调试、手机摄像头占用或锁屏。";
   if (value.includes("Phone input is stopping"))
@@ -275,7 +279,7 @@ async function listCameras() {
     $("#camera-select").replaceChildren();
     const phone = document.createElement("option");
     phone.value = "phone:rear";
-    phone.textContent = "小米 12X 后置摄像头 · USB/ADB（推荐）";
+    phone.textContent = "Android 后置摄像头 · USB / ADB";
     $("#camera-select").append(phone);
     if (!inputs.length) {
       const option = document.createElement("option");
@@ -854,6 +858,7 @@ function renderModelCapabilities(value) {
 let lastControlVisual = "";
 function updateState(next) {
   state = next;
+  studioShell?.updateState(next);
   const visual = JSON.stringify([
     next.layout,
     next.expression,
@@ -889,7 +894,7 @@ function updateState(next) {
   }
   $("#crop").value = state.layout.crop;
   $("#crop").disabled = state.layout.locked;
-  $("#layout-lock").textContent = state.layout.locked ? "已锁定" : "调整中";
+  $("#layout-lock").textContent = state.layout.locked ? "解锁构图" : "锁定构图";
   $("#layout-lock").setAttribute("aria-pressed", String(state.layout.locked));
   for (const b of document.querySelectorAll("[data-preset]"))
     b.disabled = state.layout.locked;
@@ -1125,7 +1130,13 @@ addEventListener("keydown", (e) => {
     3: "Wave",
     0: "HandDown",
   };
-  if (motions[e.key] && state?.model?.handGestures !== false) {
+  if (
+    motions[e.key] &&
+    !e.altKey &&
+    !e.ctrlKey &&
+    !e.metaKey &&
+    state?.model?.handGestures !== false
+  ) {
     e.preventDefault();
     post("/api/command", { type: "motion", name: motions[e.key] });
   }
@@ -1180,6 +1191,7 @@ addEventListener("pagehide", () => {
   studio?.dispose();
   modelControls?.dispose();
   lazyPreview.dispose();
+  studioShell?.dispose();
   generation++;
   clearInterval(timer);
   clearInterval(simTimer);
@@ -1268,6 +1280,15 @@ modelControls = mountModelControls({
     return response.json();
   },
   getState: () => state,
+});
+studioShell = mountStudioShell({
+  doc: document,
+  win: window,
+  lazyPreview,
+  onNavigate: () => {
+    lastControlVisual = "";
+    if (state) updateState(state);
+  },
 });
 listCameras();
 cameraUI();

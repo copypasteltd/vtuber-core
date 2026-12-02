@@ -4,6 +4,8 @@ const { contextBridge, ipcRenderer } = require("electron");
 
 const COMMAND = "pink-desktop:command";
 const STATE = "pink-desktop:overlay-state";
+const WINDOW_STATE = "pink-desktop:window-state";
+const WINDOW_ACTIONS = ["minimize", "toggle-maximize", "close", "get-state"];
 const SUBSCRIBE = "pink-desktop:subscribe";
 const UNSUBSCRIBE = "pink-desktop:unsubscribe";
 const argument = (name) => {
@@ -155,6 +157,91 @@ if (trustedPage && role === "overlay") {
 }
 
 if (trustedPage && role === "control") {
+  const windowListeners = new Set();
+  let windowState = null;
+  let windowRevision = 0;
+  const cleanWindowState = (value) =>
+    value &&
+    typeof value === "object" &&
+    !Array.isArray(value) &&
+    typeof value.maximized === "boolean" &&
+    typeof value.minimized === "boolean"
+      ? { maximized: value.maximized, minimized: value.minimized }
+      : null;
+  const applyWindowState = () => {
+    const root = document.documentElement;
+    if (!root) return;
+    root.classList?.add("desktop-shell");
+    root.dataset.pinkDesktopShell = "true";
+    root.dataset.pinkWindowMaximized = String(windowState?.maximized ?? false);
+  };
+  const deliverWindow = (listener) => {
+    try {
+      listener(cleanWindowState(windowState));
+    } catch {}
+  };
+  const updateWindow = (_event, value) => {
+    const next = cleanWindowState(value);
+    if (!next) return;
+    windowState = next;
+    windowRevision++;
+    applyWindowState();
+    for (const listener of windowListeners) deliverWindow(listener);
+  };
+  ipcRenderer.on(WINDOW_STATE, updateWindow);
+  async function windowControl(action) {
+    if (typeof action !== "string" || !WINDOW_ACTIONS.includes(action))
+      return {
+        ok: false,
+        error: {
+          code: "INVALID_ARGUMENT",
+          message: "Unknown window control action.",
+        },
+      };
+    try {
+      const revision = windowRevision;
+      const response = await ipcRenderer.invoke(
+        COMMAND,
+        "windowControl",
+        action,
+      );
+      if (response?.ok === false)
+        return {
+          ok: false,
+          error: {
+            code:
+              typeof response.error?.code === "string"
+                ? response.error.code
+                : "DESKTOP_ERROR",
+            message:
+              typeof response.error?.message === "string"
+                ? response.error.message
+                : "Window command failed.",
+          },
+        };
+      const next = response?.ok === true && cleanWindowState(response.window);
+      if (!next) throw new Error("Invalid window state.");
+      if (revision === windowRevision) updateWindow(null, next);
+      return { ok: true, window: cleanWindowState(windowState) };
+    } catch {
+      return {
+        ok: false,
+        error: {
+          code: "IPC_UNAVAILABLE",
+          message: "The desktop connection is unavailable.",
+        },
+      };
+    }
+  }
+  applyWindowState();
+  window.addEventListener(
+    "DOMContentLoaded",
+    () => {
+      applyWindowState();
+      void windowControl("get-state");
+    },
+    { once: true },
+  );
   const listeners = new Set();
   let lastState = null;
   const copyState = (state) => cleanState(state);
@@ -235,6 +322,18 @@ if (trustedPage && role === "control") {
   }
 
   const api = Object.freeze({
+    windowControl,
+    onWindowState: (listener) => {
+      if (typeof listener !== "function")
+        throw new TypeError("onWindowState expects a function.");
+      const subscription = (state) => listener(state);
+      windowListeners.add(subscription);
+      if (windowState)
+        queueMicrotask(() => {
+          if (windowListeners.has(subscription)) deliverWindow(subscription);
+        });
+      return () => windowListeners.delete(subscription);
+    },
     getOverlayState: () => invoke("getOverlayState"),
     show: () => invoke("show"),
     hide: () => invoke("hide"),
@@ -272,6 +371,8 @@ if (trustedPage && role === "control") {
     "unload",
     () => {
       listeners.clear();
+      windowListeners.clear();
+      ipcRenderer.removeListener(WINDOW_STATE, updateWindow);
       ipcRenderer.send(UNSUBSCRIBE);
       ipcRenderer.removeListener(STATE, update);
     },

@@ -64,6 +64,27 @@ VTuber Core 整合本机控制台、非官方 Mochi2D 播放运行时、MediaPip
 
 [截图来源与处理记录](docs/assets/screenshots-provenance.json) · [Banner生成来源](docs/assets/banner-provenance.json)
 
+## 新版 Studio 工作台
+
+控制窗口已改为无边框圆角外壳，支持标题栏拖动、双击最大化，以及最小化、最大化／还原、关闭按钮。原来的长设置侧栏重构为五个任务页：
+
+| 页面 | 操作范围 |
+|---|---|
+| 演出工作台 | 人物预览、表情与预设手势 |
+| 视频与面捕 | 选择来源、连接原始画面、开启面捕、校准和调参 |
+| 角色库 | 本地模型包导入、选择、导出与移除副本 |
+| 桌面与 OBS | 悬浮窗口、锁定穿透、独立直播构图与位置示意 |
+| 设置与诊断 | 场景配置、播放画质和数值诊断 |
+
+可用 **Alt+1–5** 切换任务。首页角色海报明确标注为“静态角色示例”，实时预览仍需主动开启；离开工作台会释放该 WebGL 预览，返回时恢复用户的开关选择。居中的工作台预览不会覆盖桌面或 OBS 的保存位置。界面隐藏带凭据的 OBS 地址，复制按钮仍复制完整地址。
+
+[设计规范与开源技能来源](docs/design/STUDIO-REDESIGN.md) · [实际桌面 UI 验证](docs/evidence/ui-redesign-validation.json)
+
+![新版视频与面捕页面](docs/assets/ui-input.png)
+
+![独立桌面与OBS控制](docs/assets/ui-output.png)
+
+
 ## 快速开始
 
 ### 环境要求

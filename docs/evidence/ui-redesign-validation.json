@@ -1,0 +1,385 @@
+{
+  "checkedAt": "2026-12-02T21:10:47.782524+00:00",
+  "scope": "Systematic studio frontend reconstruction; actual native Electron control window and narrow web mode",
+  "designSkills": {
+    "impeccable": {
+      "repository": "https://github.com/pbakaus/impeccable",
+      "revision": "4832897cc8393c2000e5f0c6d92b85bb1cd7940a",
+      "version": "4.13.0",
+      "licence": "Apache-2.0",
+      "installedFullDSHPackage": true,
+      "contextLoaded": true,
+      "detectorUsed": true
+    },
+    "supporting": [
+      "frontend-design",
+      "ui-ux-pro-max"
+    ]
+  },
+  "automated": {
+    "javascript": {
+      "passed": 133,
+      "failed": 0
+    },
+    "python": {
+      "passed": 18,
+      "failed": 0
+    }
+  },
+  "actualNative": {
+    "passed": 25,
+    "failed": 0,
+    "checks": [
+      {
+        "name": "1280x860 studio",
+        "pass": true,
+        "facts": {
+          "view": "studio",
+          "visibleViews": 1,
+          "bodyOverflow": false,
+          "mainOverflow": false,
+          "mainHeight": 726,
+          "previewSrc": null,
+          "windowControls": true,
+          "corner": "18px",
+          "titleDrag": "drag",
+          "poster": true,
+          "model": "Pink Sakura"
+        }
+      },
+      {
+        "name": "1280x860 input",
+        "pass": true,
+        "facts": {
+          "view": "input",
+          "visibleViews": 1,
+          "bodyOverflow": false,
+          "mainOverflow": false,
+          "mainHeight": 726,
+          "previewSrc": null,
+          "windowControls": true,
+          "corner": "18px",
+          "titleDrag": "drag",
+          "poster": true,
+          "model": "Pink Sakura"
+        }
+      },
+      {
+        "name": "1280x860 models",
+        "pass": true,
+        "facts": {
+          "view": "models",
+          "visibleViews": 1,
+          "bodyOverflow": false,
+          "mainOverflow": false,
+          "mainHeight": 726,
+          "previewSrc": null,
+          "windowControls": true,
+          "corner": "18px",
+          "titleDrag": "drag",
+          "poster": true,
+          "model": "Pink Sakura"
+        }
+      },
+      {
+        "name": "1280x860 output",
+        "pass": true,
+        "facts": {
+          "view": "output",
+          "visibleViews": 1,
+          "bodyOverflow": false,
+          "mainOverflow": false,
+          "mainHeight": 726,
+          "previewSrc": null,
+          "windowControls": true,
+          "corner": "18px",
+          "titleDrag": "drag",
+          "poster": true,
+          "model": "Pink Sakura"
+        }
+      },
+      {
+        "name": "1280x860 settings",
+        "pass": true,
+        "facts": {
+          "view": "settings",
+          "visibleViews": 1,
+          "bodyOverflow": false,
+          "mainOverflow": false,
+          "mainHeight": 726,
+          "previewSrc": null,
+          "windowControls": true,
+          "corner": "18px",
+          "titleDrag": "drag",
+          "poster": true,
+          "model": "Pink Sakura"
+        }
+      },
+      {
+        "name": "1024x768 studio",
+        "pass": true,
+        "facts": {
+          "view": "studio",
+          "visibleViews": 1,
+          "bodyOverflow": false,
+          "mainOverflow": false,
+          "mainHeight": 634,
+          "previewSrc": null,
+          "windowControls": true,
+          "corner": "18px",
+          "titleDrag": "drag",
+          "poster": true,
+          "model": "Pink Sakura"
+        }
+      },
+      {
+        "name": "1024x768 input",
+        "pass": true,
+        "facts": {
+          "view": "input",
+          "visibleViews": 1,
+          "bodyOverflow": false,
+          "mainOverflow": false,
+          "mainHeight": 634,
+          "previewSrc": null,
+          "windowControls": true,
+          "corner": "18px",
+          "titleDrag": "drag",
+          "poster": true,
+          "model": "Pink Sakura"
+        }
+      },
+      {
+        "name": "1024x768 models",
+        "pass": true,
+        "facts": {
+          "view": "models",
+          "visibleViews": 1,
+          "bodyOverflow": false,
+          "mainOverflow": false,
+          "mainHeight": 634,
+          "previewSrc": null,
+          "windowControls": true,
+          "corner": "18px",
+          "titleDrag": "drag",
+          "poster": true,
+          "model": "Pink Sakura"
+        }
+      },
+      {
+        "name": "1024x768 output",
+        "pass": true,
+        "facts": {
+          "view": "output",
+          "visibleViews": 1,
+          "bodyOverflow": false,
+          "mainOverflow": false,
+          "mainHeight": 634,
+          "previewSrc": null,
+          "windowControls": true,
+          "corner": "18px",
+          "titleDrag": "drag",
+          "poster": true,
+          "model": "Pink Sakura"
+        }
+      },
+      {
+        "name": "1024x768 settings",
+        "pass": true,
+        "facts": {
+          "view": "settings",
+          "visibleViews": 1,
+          "bodyOverflow": false,
+          "mainOverflow": false,
+          "mainHeight": 634,
+          "previewSrc": null,
+          "windowControls": true,
+          "corner": "18px",
+          "titleDrag": "drag",
+          "poster": true,
+          "model": "Pink Sakura"
+        }
+      },
+      {
+        "name": "900x640 studio",
+        "pass": true,
+        "facts": {
+          "view": "studio",
+          "visibleViews": 1,
+          "bodyOverflow": false,
+          "mainOverflow": false,
+          "mainHeight": 506,
+          "previewSrc": null,
+          "windowControls": true,
+          "corner": "18px",
+          "titleDrag": "drag",
+          "poster": true,
+          "model": "Pink Sakura"
+        }
+      },
+      {
+        "name": "900x640 input",
+        "pass": true,
+        "facts": {
+          "view": "input",
+          "visibleViews": 1,
+          "bodyOverflow": false,
+          "mainOverflow": false,
+          "mainHeight": 506,
+          "previewSrc": null,
+          "windowControls": true,
+          "corner": "18px",
+          "titleDrag": "drag",
+          "poster": true,
+          "model": "Pink Sakura"
+        }
+      },
+      {
+        "name": "900x640 models",
+        "pass": true,
+        "facts": {
+          "view": "models",
+          "visibleViews": 1,
+          "bodyOverflow": false,
+          "mainOverflow": false,
+          "mainHeight": 506,
+          "previewSrc": null,
+          "windowControls": true,
+          "corner": "18px",
+          "titleDrag": "drag",
+          "poster": true,
+          "model": "Pink Sakura"
+        }
+      },
+      {
+        "name": "900x640 output",
+        "pass": true,
+        "facts": {
+          "view": "output",
+          "visibleViews": 1,
+          "bodyOverflow": false,
+          "mainOverflow": false,
+          "mainHeight": 506,
+          "previewSrc": null,
+          "windowControls": true,
+          "corner": "18px",
+          "titleDrag": "drag",
+          "poster": true,
+          "model": "Pink Sakura"
+        }
+      },
+      {
+        "name": "900x640 settings",
+        "pass": true,
+        "facts": {
+          "view": "settings",
+          "visibleViews": 1,
+          "bodyOverflow": false,
+          "mainOverflow": false,
+          "mainHeight": 506,
+          "previewSrc": null,
+          "windowControls": true,
+          "corner": "18px",
+          "titleDrag": "drag",
+          "poster": true,
+          "model": "Pink Sakura"
+        }
+      },
+      {
+        "name": "native maximize and corner reset",
+        "pass": true,
+        "maximized": true,
+        "maxCorner": "0px"
+      },
+      {
+        "name": "native restore keeps rounded shell",
+        "pass": true,
+        "facts": {
+          "view": "studio",
+          "visibleViews": 1,
+          "bodyOverflow": false,
+          "mainOverflow": false,
+          "mainHeight": 726,
+          "previewSrc": null,
+          "windowControls": true,
+          "corner": "18px",
+          "titleDrag": "drag",
+          "poster": true,
+          "model": "Pink Sakura"
+        }
+      },
+      {
+        "name": "native minimize button",
+        "pass": true
+      },
+      {
+        "name": "local help opens with actionable steps",
+        "pass": true
+      },
+      {
+        "name": "explicit live model preview loads on the redesigned workbench",
+        "pass": true
+      },
+      {
+        "name": "task change releases live preview without changing explicit choice",
+        "pass": true
+      },
+      {
+        "name": "returning to studio restores chosen live preview",
+        "pass": true
+      },
+      {
+        "name": "narrow web mode stays usable and exposes no native window controls",
+        "pass": true,
+        "facts": {
+          "overflow": false,
+          "windowControls": true,
+          "view": "models"
+        }
+      },
+      {
+        "name": "navigation and window actions do not start camera",
+        "pass": true
+      },
+      {
+        "name": "renderer has no console errors",
+        "pass": true,
+        "errors": []
+      }
+    ],
+    "cameraOpened": false
+  },
+  "features": [
+    "Frameless18px rounded control shell; maximize resets radius",
+    "Native draggable title bar and allowlisted minimize/maximize/restore/close",
+    "Five task views with Alt1-5 navigation",
+    "Preserved125existing control identifiers and original functional modules",
+    "Explicit static builtin poster; centered on-demand live preview",
+    "Task changes release WebGL preview while preserving user toggle; capture unaffected",
+    "Local help dialog and low-cost OBS placement map",
+    "Hidden capability URL display; copy still uses complete URL",
+    "Reduced motion and responsive compact layout"
+  ],
+  "visualReview": {
+    "performed": true,
+    "source": "Actual Electron captures at1280x860,1024x768,900x640 and640x800 web",
+    "separateReviewer": "No new blocker; input instruction naming and body text size findings addressed",
+    "staticDetector": "Remaining advisory transparency-checkerboard pattern and one11px diagnostic caption; not treated as a blanket accessibility certification"
+  },
+  "deployment": {
+    "existingLauncherUpdated": true,
+    "oldUIBackedUpOutsideRepository": true,
+    "originalModelUnchanged": true,
+    "originalDesktopBoundsPreserved": true,
+    "originalAvatarZoomAndLockPreserved": true,
+    "captureTuningPreserved": true,
+    "camera": "stopped",
+    "resourceMode": "low"
+  },
+  "limits": [
+    "No physical camera started during this UI task",
+    "No new OBS encoding, exclusive fullscreen game or extended stress test",
+    "Window button and navigation checks do not establish every device/OS compositor behavior",
+    "Static poster is a labelled model render, not active inference evidence"
+  ]
+}

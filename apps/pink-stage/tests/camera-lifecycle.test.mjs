@@ -9,6 +9,7 @@ import { PerformanceMeter } from "../web/performance-meter.mjs";
 import { mountStudioControls } from "../web/studio-controls.mjs";
 import { mountModelControls } from "../web/model-controls.mjs";
 import { mountLazyPreview } from "../web/lazy-preview.mjs";
+import { mountStudioShell } from "../web/studio-shell.mjs";
 import { fitInputSize } from "../web/resource-policy.mjs";
 const source = readFileSync(
   new URL("../web/control.mjs", import.meta.url),
@@ -114,6 +115,7 @@ function harness({ workerThrows = false } = {}) {
     mountStudioControls,
     mountModelControls,
     mountLazyPreview,
+    mountStudioShell,
     fitInputSize,
     InputDiagnostics,
     createRawPreview,

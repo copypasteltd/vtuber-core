@@ -6,6 +6,11 @@ All notable changes are documented here. Entries follow Keep a Changelog and sem
 
 ### Added / 新增
 
+- Redesigned frameless rounded Studio with native title-bar controls, five task pages, local help and output placement map. / 重构无边框圆角Studio、自绘原生窗口控制、五任务页、本机帮助与输出位置示意。
+- Explicit static builtin-character example and centered live preview; task changes release unused preview without stopping capture. / 静态角色示例明确标注，实时预览居中，切页释放预览而不停止面捕。
+- Native UI viewport/window checks and navigation, preview and IPC regression coverage:133 JavaScript and18 Python checks passed;25 actual desktop/web UI checks passed. / 新增真实窗口多尺寸检查与导航、预览、IPC回归覆盖：133项JS、18项Python与25项实际桌面/网页检查通过。
+- Reviewed and installed the pinned Apache-2.0 Impeccable4.13.0 DSH design skill; applied task hierarchy, readable contrast and operation-flow guidance without adding runtime dependencies. / 核验安装固定版本Impeccable4.13.0设计技能，应用任务层级、文字对比度与操作流程原则，不增加应用运行时依赖。
+
 - Source-pinned interactive architecture, bilingual diagrams and documentation screenshot gallery. / 绑定源码版本的交互架构、中英图表与真实截图集。
 - Portable setup verification, independent118JS/18Python checks, renderer rebuild entry and public-file/link audit. / 可移植安装验证、独立118JS与18Python检查、渲染器重建与公开文件链接审计。
 

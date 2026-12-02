@@ -307,3 +307,16 @@ html.desktop[data-pink-desktop-locked="false"] #actor:active {
     display: none;
   }
 }
+html.studio-preview #actor {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: none !important;
+}
+html.studio-preview body.editing #actor {
+  outline: 0;
+  cursor: default;
+}
+html.studio-preview body.editing #actor:after {
+  display: none;
+}

@@ -2,7 +2,7 @@
 
 [English](<USAGE.md>) · [简体中文](<../zh-CN/USAGE.md>) · [Project README](<../../README.md>) · [Troubleshooting](<../TROUBLESHOOTING.md>)
 
-The current interface uses the Pink Stage name and Chinese labels. This guide pairs the exact labels with English explanations.
+The redesigned VTuber Core Studio uses a rounded frameless window and Chinese task labels. Use the left navigation: 演出工作台 (performance), 视频与面捕 (input and tuning), 角色库 (model management), 桌面与 OBS (output) and 设置与诊断 (profiles and diagnostics). Alt+1–5 switches tasks; the title bar supports dragging and double-click maximize. This guide pairs exact labels with English explanations.
 Start with playback and layout while the camera is off, then enable an input only when ready.
 
 | Task | Jump to |

@@ -59,3 +59,13 @@ test("background control releases preview and restores chosen preview on return"
   f.p.dispose();
   assert.equal(f.frame.src, null);
 });
+test("changing tasks releases model while preserving preview toggle", () => {
+  const f = fixture(true);
+  assert.equal(f.p.loaded(), true);
+  f.p.setActive(false);
+  assert.equal(f.p.loaded(), false);
+  assert.equal(f.toggle.checked, true);
+  f.p.setActive(true);
+  assert.equal(f.p.loaded(), true);
+  f.p.dispose();
+});

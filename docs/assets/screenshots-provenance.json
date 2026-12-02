@@ -11,21 +11,21 @@
   "records": [
     {
       "file": "control-overview.png",
-      "width": 1404,
-      "height": 1001,
-      "source": "Actual Electron renderer capture, camera closed"
+      "width": 1280,
+      "height": 860,
+      "source": "Actual redesigned Studio Electron capture; camera closed"
     },
     {
       "file": "model-library.png",
-      "width": 1404,
-      "height": 1001,
-      "source": "Actual Electron renderer capture, camera closed"
+      "width": 1280,
+      "height": 860,
+      "source": "Actual redesigned Studio Electron capture; camera closed"
     },
     {
       "file": "expressions.png",
-      "width": 1404,
-      "height": 1001,
-      "source": "Actual Electron renderer capture, camera closed"
+      "width": 1280,
+      "height": 860,
+      "source": "Actual redesigned Studio Electron capture; camera closed"
     },
     {
       "file": "stage-transparent.png",
@@ -85,15 +85,37 @@
   "sha256": {
     "architecture-interactive.png": "2bb4b636c5bd1d77991c89529268380e6c012cc654274fa29a72fef760b737e0",
     "banner.png": "b0577bf118dc0dc027f3d8b862d3943226260327756d1811b7aca8375e73766a",
-    "control-overview.png": "93f7937f0ac552ff3158be32626046358506a4651de285fff5f1a8cc331140c9",
+    "control-overview.png": "0ab115a4ea581df0211a4023d63e8fb1bc0f5c32c8acfe7d016d505a12ef8ec9",
     "desktop-edit.png": "a377e163b0ce0324679eed080a5d9390c1d2f04a1231d439e8bcf1e4257f5a52",
     "desktop-overlay.png": "6b88b100284b04d2d32bdabf00e0e3b8fe4ed8f02492ce516686cc78125a12e5",
     "example-effects.png": "83d13b96435d455dd2bfe7378bf7264d5461e4ac2dc85a6790f82adbc245480c",
     "example-neutral.png": "338b99cf269d6f1266a6f308e79bc513fd8ba4b6c7d62578ad005a0ba84cc844",
     "example-smile.png": "4f0ee70b3a6bfd1fe30e34c1dd607e5d122564e653cab51253a8a36d2386708b",
     "example-wink.png": "dbf9e3c5991107f0cd89bad951cfe30a8257777f39e4d50d19c028fc5bdd48ce",
-    "expressions.png": "45aa6b8683864bb7b1cbec638a70bfcaf9118a8f96c06dfa93f164db2483ae2c",
-    "model-library.png": "660ed281d2632cae6c9bbff68e47732fa41e7b47095097db7cb31fe755a75d9b",
-    "stage-transparent.png": "0243999ebc39ea377b2f7dbdf64dd9c187506ba35560d72d70b8bd28d8ee4fca"
+    "expressions.png": "05ace8d187f2b64a938314eb524937ed2151119ba87117a4f797f8a5c2608195",
+    "model-library.png": "a411861eabc6ebe57dc11ee6e087c6b9adcbaab42c5c47252ab6f27aa713b84a",
+    "stage-transparent.png": "0243999ebc39ea377b2f7dbdf64dd9c187506ba35560d72d70b8bd28d8ee4fca",
+    "ui-input.png": "8674642fb54b5b486760982494576b122a23f497c88af33dcf543c490f1b373c",
+    "ui-live-preview.png": "05ace8d187f2b64a938314eb524937ed2151119ba87117a4f797f8a5c2608195",
+    "ui-models.png": "a411861eabc6ebe57dc11ee6e087c6b9adcbaab42c5c47252ab6f27aa713b84a",
+    "ui-output.png": "ce100f95e8c9658146e1cd3219e478a7687e8ce0bbcf2099116255c0fa57c431",
+    "ui-settings.png": "e93dbc169943547002b7fa35be7a1d281a341e30dfafced9436f8f6e014bdb5c",
+    "ui-studio-1024.png": "60059f354581fb5094f80150d772f189568543a61ec5c8d3d9bdc704ac64c4e5",
+    "ui-studio-900.png": "d5c7b714584b00fd26372bc46e25f212a069b37f999f2706e4f000ce3ccdc66a",
+    "ui-studio.png": "0ab115a4ea581df0211a4023d63e8fb1bc0f5c32c8acfe7d016d505a12ef8ec9",
+    "ui-web-narrow.png": "df219369903eb436ab3b4176e0d4d454da0af8680e03867bd5bd93133a9e5498"
+  },
+  "studioRedesign": {
+    "at": "2026-12-02T21:06:26.960Z",
+    "runtime": "Actual redesigned frameless Electron window",
+    "cameraOpened": false,
+    "staticPoster": "Actual Pink Sakura model still, labelled static in UI; CC BY4.0 Ariakage",
+    "viewports": [
+      "1280x860",
+      "1024x768",
+      "900x640",
+      "640x800 web"
+    ],
+    "evidence": "../evidence/ui-redesign-validation.json"
   }
 }

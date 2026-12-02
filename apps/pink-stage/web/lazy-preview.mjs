@@ -6,11 +6,12 @@ export function mountLazyPreview({
   doc = document,
 } = {}) {
   let loaded = false,
-    disposed = false;
+    disposed = false,
+    active = true;
   const supported = () => typeof frame.removeAttribute === "function";
   function sync() {
     if (disposed) return;
-    const wanted = toggle.checked && doc.visibilityState !== "hidden";
+    const wanted = active && toggle.checked && doc.visibilityState !== "hidden";
     if (wanted && !loaded) {
       placeholder.hidden = false;
       placeholder.textContent = "正在加载预览；关闭预览会释放第二份模型…";
@@ -37,6 +38,10 @@ export function mountLazyPreview({
   return {
     loaded: () => loaded,
     sync,
+    setActive(value) {
+      active = Boolean(value);
+      return sync();
+    },
     setEnabled(value) {
       toggle.checked = Boolean(value);
       return sync();

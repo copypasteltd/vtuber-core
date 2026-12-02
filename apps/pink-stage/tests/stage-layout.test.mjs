@@ -15,6 +15,7 @@ test("tracking publications do not reapply unchanged view and layout", () => {
   const ctx = {
     model: { canvas: { top: 2, bottom: -2 } },
     desktop: true,
+    studioPreview: false,
     desktopZoom: 1,
     drag: null,
     actor: { style: {} },
@@ -36,4 +37,26 @@ test("tracking publications do not reapply unchanged view and layout", () => {
   ctx.layout = { ...layout, crop: "full" };
   vm.runInContext("applyLayout(layout)", ctx);
   assert.equal(calls[2].zoom, 1.2);
+});
+test("studio preview stays centered independently of saved OBS output placement", () => {
+  const calls = [];
+  const ctx = {
+    model: { canvas: { top: 2, bottom: -2 } },
+    desktop: false,
+    studioPreview: true,
+    desktopZoom: 1,
+    drag: null,
+    actor: { style: {} },
+    view: { setView: (value) => calls.push(value) },
+    document: { body: { classList: { toggle() {} } } },
+  };
+  vm.createContext(ctx);
+  vm.runInContext(section, ctx);
+  ctx.layout = { x: 82, y: 100, scale: 1.5, locked: false, crop: "half" };
+  vm.runInContext("applyLayout(layout)", ctx);
+  assert.equal(ctx.actor.style.left, "0");
+  assert.equal(ctx.actor.style.top, "0");
+  assert.equal(ctx.actor.style.transform, "none");
+  assert.equal(calls[0].zoom, 1.85);
+  assert.equal(ctx.layout.x, 82);
 });

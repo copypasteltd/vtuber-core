@@ -47,6 +47,8 @@ const PHONE_REAR_WINDOW =
   process.env.PINK_STAGE_PHONE_WINDOW_TITLE || "Phone Rear Camera - VTuber Core";
 const COMMAND = "pink-desktop:command";
 const STATE = "pink-desktop:overlay-state";
+const WINDOW_STATE = "pink-desktop:window-state";
+const WINDOW_ACTIONS = ["minimize", "toggle-maximize", "close", "get-state"];
 const SUBSCRIBE = "pink-desktop:subscribe";
 const UNSUBSCRIBE = "pink-desktop:unsubscribe";
 const SHORTCUTS = {
@@ -274,6 +276,23 @@ function trustedOverlay(event) {
   } catch {
     return false;
   }
+}
+
+function currentWindowState() {
+  return {
+    maximized: controlWindow.isMaximized(),
+    minimized: controlWindow.isMinimized(),
+  };
+}
+
+function publishWindowState() {
+  if (!alive(controlWindow)) return;
+  const contents = controlWindow.webContents;
+  const frame = contents.mainFrame;
+  if (!trustedControl({ sender: contents, senderFrame: frame })) return;
+  try {
+    frame.send(WINDOW_STATE, currentWindowState());
+  } catch {}
 }
 
 function currentState() {
@@ -825,12 +844,32 @@ function registerIpc() {
     if (["importModel", "exportModel"].includes(action))
       return modelPackageOperation(action, payload);
     if (
-      !["setBounds", "setAvatarZoom", "applyProfile"].includes(action) &&
+      !["setBounds", "setAvatarZoom", "applyProfile", "windowControl"].includes(
+        action,
+      ) &&
       payload !== undefined
     )
       return failure("INVALID_ARGUMENT", "This command takes no arguments.");
     try {
       switch (action) {
+        case "windowControl": {
+          if (typeof payload !== "string" || !WINDOW_ACTIONS.includes(payload))
+            return failure(
+              "INVALID_ARGUMENT",
+              "Unknown window control action.",
+            );
+          if (payload === "minimize") controlWindow.minimize();
+          else if (payload === "toggle-maximize") {
+            if (controlWindow.isMaximized()) controlWindow.unmaximize();
+            else controlWindow.maximize();
+          } else if (payload === "close") {
+            // Use the normal control-window close/quit lifecycle after acknowledging.
+            setTimeout(() => {
+              if (alive(controlWindow)) controlWindow.close();
+            }, 50);
+          }
+          return { ok: true, window: currentWindowState() };
+        }
         case "getOverlayState":
           break;
         case "setAvatarZoom":
@@ -1198,14 +1237,22 @@ function createWindows(desktopSession) {
   } catch {
     avatarZoom = 1;
   }
+  const workArea = screen.getPrimaryDisplay().workArea;
+  const width = Math.min(1280, Math.max(1, workArea.width - 32));
+  const height = Math.min(860, Math.max(1, workArea.height - 32));
   controlWindow = new BrowserWindow({
     title: "Pink Stage Control",
-    width: 1100,
-    height: 820,
-    minWidth: 640,
-    minHeight: 540,
+    width,
+    height,
+    minWidth: Math.min(900, width),
+    minHeight: Math.min(640, height),
+    frame: false,
+    transparent: true,
+    backgroundColor: "#00000000",
+    roundedCorners: true,
+    autoHideMenuBar: true,
+    resizable: true,
     show: false,
-    backgroundColor: "#18121d",
     webPreferences: preferences(desktopSession, "control"),
   });
   overlayWindow = new BrowserWindow({
@@ -1236,6 +1283,9 @@ function createWindows(desktopSession) {
   controlWindow.once("ready-to-show", () => {
     if (alive(controlWindow)) controlWindow.show();
   });
+  for (const name of ["maximize", "unmaximize", "minimize", "restore"])
+    controlWindow.on(name, publishWindowState);
+  controlWindow.webContents.on("did-finish-load", publishWindowState);
   controlWindow.on("closed", () => {
     controlWindow = null;
     subscribedControlFrame = null;

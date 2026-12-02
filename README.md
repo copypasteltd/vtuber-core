@@ -13,7 +13,7 @@
 
 Put a transparent character on your desktop, drive it with a camera you explicitly enable, and send a separate transparent stage to OBS.
 VTuber Core combines a local control panel, the unofficial Mochi2D runtime, MediaPipe face tracking, and an Electron overlay.
-The application UI currently retains the **Pink Stage** name and Chinese control labels.
+The redesigned **VTuber Core Studio** uses Chinese task labels; the local rendering runtime retains the Pink Stage name.
 No account, cloud inference subscription, or microphone is required.
 
 | Start here | Learn more |
@@ -67,6 +67,27 @@ Desktop views use a controlled static demo background, not a game or the user’
 ![Actual neutral, smile and wink model presets; not camera-tracking evidence](docs/assets/example-effects.png)
 
 [Capture provenance and processing](docs/assets/screenshots-provenance.json) · [AI banner provenance](docs/assets/banner-provenance.json)
+
+## Redesigned Studio workspace
+
+The control window now uses a frameless rounded shell with a draggable title bar and native minimize, maximize/restore and close actions. Five task pages replace the previous long settings column:
+
+| Task | What you do here |
+|---|---|
+| 演出工作台 / Studio | Preview the character, trigger expressions and authored gestures |
+| 视频与面捕 / Capture | Select video, connect raw input, start tracking, calibrate and tune |
+| 角色库 / Characters | Import, select, export and remove local runtime model copies |
+| 桌面与 OBS / Output | Control desktop lock/geometry and separate OBS placement; see a lightweight placement map |
+| 设置与诊断 / Settings | Save/apply scoped profiles, choose resource mode and inspect numeric diagnostics |
+
+Use **Alt+1–5** to switch tasks. Native title-bar double-click toggles maximize. The builtin character poster is explicitly labelled a **static example**; live preview still requires a click. Moving away from Studio releases its WebGL preview while preserving the user's toggle choice. Returning restores that choice. The real desktop/OBS position remains independent of the centered studio view. OBS addresses are hidden on screen and still copied in full by the copy button.
+
+[Studio design and skill provenance](docs/design/STUDIO-REDESIGN.md) · [Actual native UI checks](docs/evidence/ui-redesign-validation.json)
+
+![Redesigned capture workspace](docs/assets/ui-input.png)
+
+![Separate desktop and OBS controls](docs/assets/ui-output.png)
+
 
 ## Quick start
 
