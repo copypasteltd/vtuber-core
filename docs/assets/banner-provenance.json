@@ -1,0 +1,12 @@
+{
+  "kind": "AI-generated conceptual banner, not a runtime screenshot",
+  "model": "gpt-image-2.6-sunburst",
+  "workflow": "sub2-image-gen using user-selected image2 vault gateway",
+  "created": "2026-12-03",
+  "source": "banner-source.png",
+  "sourceSha256": "ce43020d8a6a2624f59fb77bacc4f59a695ccfefc189b260b8fb5b8c4f77e8b4",
+  "modifications": "Cropped source1536x1024 to1536x640 for README; no model runtime assets used",
+  "prompt": "banner.prompt.txt",
+  "credit": "VTuber Core contributors; generated with AI",
+  "license": "CC BY4.0 for this repository documentation artwork to the extent licensable; no third-party trademark endorsement"
+}

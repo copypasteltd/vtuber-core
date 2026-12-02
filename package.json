@@ -12,6 +12,8 @@
     "setup": "node scripts/setup.mjs",
     "test": "node scripts/test.mjs",
     "test:python": "node scripts/test.mjs --python-only",
-    "audit:public": "node scripts/audit-public.mjs"
+    "audit:public": "node scripts/audit-public.mjs",
+    "check:docs": "node scripts/check-docs.mjs",
+    "build:renderer": "node compatibility-checks/pink-mochi/build_bundle.mjs"
   }
 }

@@ -4,6 +4,11 @@ All notable changes are documented here. Entries follow Keep a Changelog and sem
 
 ## [Unreleased]
 
+### Added / 新增
+
+- Source-pinned interactive architecture, bilingual diagrams and documentation screenshot gallery. / 绑定源码版本的交互架构、中英图表与真实截图集。
+- Portable setup verification, independent118JS/18Python checks, renderer rebuild entry and public-file/link audit. / 可移植安装验证、独立118JS与18Python检查、渲染器重建与公开文件链接审计。
+
 ### Planned / 计划
 
 - Physical rear-camera accuracy and long-duration game/OBS profiling. / 真人后摄准确性与长时间游戏、OBS负载验证。
@@ -31,4 +36,4 @@ All notable changes are documented here. Entries follow Keep a Changelog and sem
 - Camera/game/OBS performance limits are explicit; no claim of full official Cubism Core equivalence. / 明确相机、游戏与OBS验收边界，不宣称官方Cubism Core完整等价。
 
 [Unreleased]: https://github.com/copypasteltd/vtuber-core/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/copypasteltd/vtuber-core/releases/tag/v0.1.0
+[0.1.0]: https://github.com/copypasteltd/vtuber-core/tree/v0.1.0

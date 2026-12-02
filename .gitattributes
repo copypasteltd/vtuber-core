@@ -6,3 +6,5 @@
 *.moc3 binary
 *.wasm binary
 *.zip binary
+# Preserve byte identity of generated Archify artifact
+docs/diagrams/runtime-architecture.html whitespace=-blank-at-eol

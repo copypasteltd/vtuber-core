@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-03",
+  "version": "0.1.0",
+  "sourceBaseline": "b58ef48d0023ff16180ac066dc74c21305b2009a",
+  "tests": {
+    "javascript": {
+      "passed": 118,
+      "failed": 0,
+      "mode": "isolated normal server, random port, temporary state"
+    },
+    "python": {
+      "passed": 18,
+      "failed": 0
+    }
+  },
+  "bootstrap": {
+    "pinnedNodeDependenciesInstalled": true,
+    "mediaPipeVersion": "1.2.3",
+    "electronVersion": "45.6.0",
+    "electronInstallerCompleted": true,
+    "faceModelDownloaded": true,
+    "faceModelSha256Verified": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+  },
+  "nativeDesktop": {
+    "publicRepositoryModelLoaded": true,
+    "parameters": 41,
+    "expressions": 8,
+    "motions": 14,
+    "screenshots": "../assets/screenshots-provenance.json",
+    "cameraOpened": false
+  },
+  "diagram": {
+    "drawio": "structural and semantic validation passed; custom static previews, native CLI unavailable",
+    "archify": "validate/deliver/check passed; official Chrome/Edge pipe check failed in host; independent Electron theme/containment smoke passed"
+  },
+  "privacy": {
+    "localStateExcluded": true,
+    "temporaryImageCredentialDeleted": true,
+    "importedPrivateModelsExcluded": true
+  },
+  "limits": [
+    "No new physical-camera accuracy or performance acceptance",
+    "No actual OBS encoding/game/30minute stress test",
+    "Hosted GitHub Actions status must be checked after push; local isolated runner passed",
+    "Official Archify multiviewport browser gate not passed in this host environment"
+  ]
+}

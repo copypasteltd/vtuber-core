@@ -1,0 +1,21 @@
+gantt
+    title VTuber Core — 估算路线图
+    dateFormat YYYY-MM-DD
+    axisFormat %m-%d
+    todayMarker off
+    section 计划
+        计划基线 :milestone, baseline, 2026-12-03, 0d
+    section A · 真人后摄证据
+        手动后摄准确性矩阵 :crit, a1, 2026-12-03, 3d
+        长时负载与恢复验证 :crit, a2, after a1, 4d
+        输入证据检查点 :milestone, crit, a3, after a2, 0d
+    section B · 模型兼容
+        第三方模型兼容矩阵 :b1, 2026-12-03, 2d
+        导入渲染与参数检查 :b2, after b1, 4d
+        模型证据检查点 :milestone, b3, after b2, 0d
+    section C · 设备安装与发布
+        跨设备与安装器矩阵 :c1, 2026-12-03, 3d
+        安装器与启动改善 :c2, after c1, 4d
+        发布加固与回归 :crit, c3, after a3 b3 c2, 3d
+        缓冲与证据复核 :crit, buffer, after c3, 2d
+        发布就绪性决策 :milestone, crit, decision, after buffer, 0d

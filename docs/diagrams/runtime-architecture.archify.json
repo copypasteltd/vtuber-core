@@ -1,0 +1,312 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "VTuber Core · local runtime",
+    "output": "docs/diagrams/runtime-architecture.html",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/copypasteltd/vtuber-core",
+      "provider": "github",
+      "revision": "b58ef48d0023ff16180ac066dc74c21305b2009a"
+    }
+  },
+  "components": [
+    {
+      "id": "camera",
+      "type": "external",
+      "label": "Selected camera",
+      "sublabel": "User permission; video only",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        170,
+        76
+      ],
+      "sources": [
+        {
+          "path": "apps/pink-stage/web/control.mjs",
+          "line": 667,
+          "end_line": 691
+        }
+      ]
+    },
+    {
+      "id": "control",
+      "type": "frontend",
+      "label": "Control renderer",
+      "sublabel": "Preview and input ownership",
+      "pos": [
+        40,
+        250
+      ],
+      "size": [
+        180,
+        80
+      ],
+      "sources": [
+        {
+          "path": "apps/pink-stage/web/control.mjs",
+          "line": 448,
+          "end_line": 562
+        }
+      ]
+    },
+    {
+      "id": "worker",
+      "type": "backend",
+      "label": "Face Worker",
+      "sublabel": "Local MediaPipe CPU",
+      "pos": [
+        340,
+        40
+      ],
+      "size": [
+        170,
+        76
+      ],
+      "sources": [
+        {
+          "path": "apps/pink-stage/web/face-worker.mjs",
+          "line": 1,
+          "end_line": 55
+        }
+      ]
+    },
+    {
+      "id": "mapping",
+      "type": "frontend",
+      "label": "Parameter mapping",
+      "sublabel": "Calibration; bounded channels",
+      "pos": [
+        640,
+        40
+      ],
+      "size": [
+        190,
+        76
+      ],
+      "sources": [
+        {
+          "path": "apps/pink-stage/web/control.mjs",
+          "line": 370,
+          "end_line": 399
+        },
+        {
+          "path": "apps/pink-stage/web/face-mapping.mjs",
+          "line": 1,
+          "end_line": 27
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "type": "backend",
+      "label": "Loopback service",
+      "sublabel": "Owner, sequence and model API",
+      "pos": [
+        640,
+        250
+      ],
+      "size": [
+        190,
+        80
+      ],
+      "sources": [
+        {
+          "path": "apps/pink-stage/server.mjs",
+          "line": 184,
+          "end_line": 263
+        },
+        {
+          "path": "apps/pink-stage/tracking-session.mjs",
+          "line": 1,
+          "end_line": 63
+        },
+        {
+          "path": "apps/pink-stage/server.mjs",
+          "line": 32,
+          "end_line": 105
+        }
+      ]
+    },
+    {
+      "id": "stage",
+      "type": "frontend",
+      "label": "Live2D stage",
+      "sublabel": "Mochi2D; adaptive rendering",
+      "pos": [
+        940,
+        250
+      ],
+      "size": [
+        180,
+        80
+      ],
+      "sources": [
+        {
+          "path": "apps/pink-stage/web/stage.mjs",
+          "line": 276,
+          "end_line": 408
+        }
+      ]
+    },
+    {
+      "id": "outputs",
+      "type": "external",
+      "label": "Desktop / OBS",
+      "sublabel": "Transparent output surfaces",
+      "pos": [
+        1240,
+        250
+      ],
+      "size": [
+        180,
+        80
+      ],
+      "sources": [
+        {
+          "path": "apps/pink-stage/desktop/main.cjs",
+          "line": 1208,
+          "end_line": 1253
+        },
+        {
+          "path": "apps/pink-stage/web/stage.mjs",
+          "line": 9,
+          "end_line": 24
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "type": "backend",
+      "label": "Phone frame bridge",
+      "sublabel": "Optional USB window capture",
+      "pos": [
+        40,
+        470
+      ],
+      "size": [
+        180,
+        80
+      ],
+      "sources": [
+        {
+          "path": "apps/pink-stage/phone-input.mjs",
+          "line": 80,
+          "end_line": 110
+        },
+        {
+          "path": "apps/pink-stage/phone-window-frames.py",
+          "line": 75,
+          "end_line": 153
+        }
+      ]
+    },
+    {
+      "id": "store",
+      "type": "database",
+      "label": "Local state / models",
+      "sublabel": "Settings, profiles, model files",
+      "pos": [
+        640,
+        470
+      ],
+      "size": [
+        190,
+        80
+      ],
+      "sources": [
+        {
+          "path": "apps/pink-stage/server.mjs",
+          "line": 32,
+          "end_line": 105
+        },
+        {
+          "path": "apps/pink-stage/model-library.mjs",
+          "line": 97,
+          "end_line": 128
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "video",
+      "from": "camera",
+      "to": "control",
+      "label": "Video track"
+    },
+    {
+      "id": "phone-jpeg",
+      "from": "phone",
+      "to": "control",
+      "label": "Latest JPEG"
+    },
+    {
+      "id": "bitmap",
+      "from": "control",
+      "to": "worker",
+      "label": "ImageBitmap"
+    },
+    {
+      "id": "signals",
+      "from": "worker",
+      "to": "mapping",
+      "label": "Face signals"
+    },
+    {
+      "id": "mapped",
+      "from": "mapping",
+      "to": "service",
+      "label": "Mapped parameters"
+    },
+    {
+      "id": "state",
+      "from": "service",
+      "to": "stage",
+      "label": "SSE / assets"
+    },
+    {
+      "id": "surface",
+      "from": "stage",
+      "to": "outputs",
+      "label": "Transparent"
+    },
+    {
+      "id": "save",
+      "from": "service",
+      "to": "store",
+      "label": "Read / write"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Explicit input",
+      "items": [
+        "Video starts only after a user action.",
+        "Frames stay in local memory; microphone denied."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "One machine",
+      "items": [
+        "Raw frames never travel over SSE.",
+        "Mapping executes in the control renderer."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Runtime packages",
+      "items": [
+        "ZIP validation and export use a local helper.",
+        "Model originals and author notices are preserved."
+      ]
+    }
+  ]
+}

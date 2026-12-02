@@ -1,0 +1,152 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//VTuber Core//Estimated Roadmap//ZH
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:VTuber Core — 估算路线图
+BEGIN:VEVENT
+UID:vtuber-core-20261203-zh-baseline@roadmap.local
+DTSTAMP:20261202T195121Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261204
+SUMMARY:估算 · 计划基线
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+DESCRIPTION:Planning estimate\, not completed work or a release commitment.
+  Dependencies: none. Critical path: False.
+END:VEVENT
+BEGIN:VEVENT
+UID:vtuber-core-20261203-zh-a1@roadmap.local
+DTSTAMP:20261202T195121Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261206
+SUMMARY:估算 · 手动后摄准确性矩阵
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+DESCRIPTION:Planning estimate\, not completed work or a release commitment.
+  Dependencies: baseline. Critical path: True.
+RELATED-TO;RELTYPE=PARENT:vtuber-core-20261203-zh-baseline@roadmap.local
+END:VEVENT
+BEGIN:VEVENT
+UID:vtuber-core-20261203-zh-a2@roadmap.local
+DTSTAMP:20261202T195121Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261210
+SUMMARY:估算 · 长时负载与恢复验证
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+DESCRIPTION:Planning estimate\, not completed work or a release commitment.
+  Dependencies: a1. Critical path: True.
+RELATED-TO;RELTYPE=PARENT:vtuber-core-20261203-zh-a1@roadmap.local
+END:VEVENT
+BEGIN:VEVENT
+UID:vtuber-core-20261203-zh-a3@roadmap.local
+DTSTAMP:20261202T195121Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:估算 · 输入证据检查点
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+DESCRIPTION:Planning estimate\, not completed work or a release commitment.
+  Dependencies: a2. Critical path: True.
+RELATED-TO;RELTYPE=PARENT:vtuber-core-20261203-zh-a2@roadmap.local
+END:VEVENT
+BEGIN:VEVENT
+UID:vtuber-core-20261203-zh-b1@roadmap.local
+DTSTAMP:20261202T195121Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261205
+SUMMARY:估算 · 第三方模型兼容矩阵
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+DESCRIPTION:Planning estimate\, not completed work or a release commitment.
+  Dependencies: baseline. Critical path: False.
+RELATED-TO;RELTYPE=PARENT:vtuber-core-20261203-zh-baseline@roadmap.local
+END:VEVENT
+BEGIN:VEVENT
+UID:vtuber-core-20261203-zh-b2@roadmap.local
+DTSTAMP:20261202T195121Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261209
+SUMMARY:估算 · 导入渲染与参数检查
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+DESCRIPTION:Planning estimate\, not completed work or a release commitment.
+  Dependencies: b1. Critical path: False.
+RELATED-TO;RELTYPE=PARENT:vtuber-core-20261203-zh-b1@roadmap.local
+END:VEVENT
+BEGIN:VEVENT
+UID:vtuber-core-20261203-zh-b3@roadmap.local
+DTSTAMP:20261202T195121Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+SUMMARY:估算 · 模型证据检查点
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+DESCRIPTION:Planning estimate\, not completed work or a release commitment.
+  Dependencies: b2. Critical path: False.
+RELATED-TO;RELTYPE=PARENT:vtuber-core-20261203-zh-b2@roadmap.local
+END:VEVENT
+BEGIN:VEVENT
+UID:vtuber-core-20261203-zh-c1@roadmap.local
+DTSTAMP:20261202T195121Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261206
+SUMMARY:估算 · 跨设备与安装器矩阵
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+DESCRIPTION:Planning estimate\, not completed work or a release commitment.
+  Dependencies: baseline. Critical path: False.
+RELATED-TO;RELTYPE=PARENT:vtuber-core-20261203-zh-baseline@roadmap.local
+END:VEVENT
+BEGIN:VEVENT
+UID:vtuber-core-20261203-zh-c2@roadmap.local
+DTSTAMP:20261202T195121Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261210
+SUMMARY:估算 · 安装器与启动改善
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+DESCRIPTION:Planning estimate\, not completed work or a release commitment.
+  Dependencies: c1. Critical path: False.
+RELATED-TO;RELTYPE=PARENT:vtuber-core-20261203-zh-c1@roadmap.local
+END:VEVENT
+BEGIN:VEVENT
+UID:vtuber-core-20261203-zh-c3@roadmap.local
+DTSTAMP:20261202T195121Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261213
+SUMMARY:估算 · 发布加固与回归
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+DESCRIPTION:Planning estimate\, not completed work or a release commitment.
+  Dependencies: a3\, b3\, c2. Critical path: True.
+RELATED-TO;RELTYPE=PARENT:vtuber-core-20261203-zh-a3@roadmap.local
+RELATED-TO;RELTYPE=PARENT:vtuber-core-20261203-zh-b3@roadmap.local
+RELATED-TO;RELTYPE=PARENT:vtuber-core-20261203-zh-c2@roadmap.local
+END:VEVENT
+BEGIN:VEVENT
+UID:vtuber-core-20261203-zh-buffer@roadmap.local
+DTSTAMP:20261202T195121Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261215
+SUMMARY:估算 · 缓冲与证据复核
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+DESCRIPTION:Planning estimate\, not completed work or a release commitment.
+  Dependencies: c3. Critical path: True.
+RELATED-TO;RELTYPE=PARENT:vtuber-core-20261203-zh-c3@roadmap.local
+END:VEVENT
+BEGIN:VEVENT
+UID:vtuber-core-20261203-zh-decision@roadmap.local
+DTSTAMP:20261202T195121Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:估算 · 发布就绪性决策
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+DESCRIPTION:Planning estimate\, not completed work or a release commitment.
+  Dependencies: buffer. Critical path: True.
+RELATED-TO;RELTYPE=PARENT:vtuber-core-20261203-zh-buffer@roadmap.local
+END:VEVENT
+END:VCALENDAR

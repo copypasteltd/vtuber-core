@@ -1,0 +1,166 @@
+{
+  "checkedAt": "2026-12-02T19:44:51.273Z",
+  "scope": "Measured local Windows Pink Stage memory and CPU optimization; no camera opened",
+  "method": {
+    "platform": "Native Windows, Electron45.6.0 and local Node service",
+    "cpu": "Sum per-process CPU counter deltas over elapsed seconds / 16 logical processors. 100% is whole-machine capacity.",
+    "memory": "PrivateMemorySize64: private committed bytes, not physical RAM or GPU dedicated VRAM. Summed working sets may double-count shared pages.",
+    "comparison": "Original default duplicate preview and unrestricted original texture vs optimized default low mode with preview unloaded. Model source unchanged. This is a default policy tradeoff, not equal-image-quality or matching-frame-rate benchmark.",
+    "legacyCpuCaveat": "Baseline sampler used integer Math.Max overload on CPU seconds. These CPU values are rounded and approximate; version2 final samples use double and are authoritative for optimized measurements. No precise CPU-reduction ratio is claimed.",
+    "windows": "12-20 second measurement intervals plus 22 second synthetic tracking sessions. No long game stress test."
+  },
+  "summary": {
+    "idlePrivateMiBBefore": [
+      1731.15,
+      1731.67
+    ],
+    "idlePrivateMiBAfter": [
+      450.85,
+      550.47
+    ],
+    "idlePrivateReductionPercent": [
+      74,
+      68.2
+    ],
+    "idleCpuSystemPercentBeforeApprox": [
+      4.98,
+      8.99
+    ],
+    "idleCpuSystemPercentAfter": [
+      0.28,
+      0.69
+    ],
+    "syntheticTrackingPrivateMiBBefore": 1739.75,
+    "syntheticTrackingPrivateMiBAfter": 451.48,
+    "syntheticCpuBeforeApprox": 4,
+    "syntheticCpuAfter": 1.1,
+    "actualTexture": {
+      "originalSide": 8192,
+      "uploadedSide": 2172,
+      "nominalRGBAWithMipsMiB": 23.99,
+      "originalNominalRGBAWithMipsMiB": 341.33
+    },
+    "actualIdleFps": 9.2
+  },
+  "changes": [
+    "Fixed MiB-vs-bytes texture-budget error",
+    "Low/balanced/quality saved playback modes",
+    "Control model preview unloaded by default and removed when closed or backgrounded",
+    "Adaptive active/idle manual clock with <=1/30s animation/physics substeps",
+    "Hidden desktop model stops evaluation/draw; OBS drawing is not gated by browser visibility",
+    "Diagnostic work throttled; repeated tracking updates skip unchanged control forms",
+    "Fresh phone frames have sequence cursors; repeated JPEGs not decoded again",
+    "Stale cached phone frames return failure so automatic input cleanup remains effective",
+    "Window/camera inference bitmap maximum side640 and skip allocation without a consumer",
+    "Production raw preview pixel readback disabled; opted-in diagnostic reads bounded32x18",
+    "Large model assets streamed rather than buffered as whole response",
+    "Quit helper and redundant instances exit and are cleaned up"
+  ],
+  "limits": [
+    "No physical rear camera or MediaPipe inference resource benchmark this task; active benchmark uses synthetic numeric tracking only",
+    "No actual OBS encoding/streaming, game or 30-minute thermal/resource run",
+    "No dedicated/shared GPU memory counter; nominal texture sizes are not total VRAM",
+    "Original8192 texture can still create a browser decode peak; budget controls uploaded size, not guaranteed peak decode memory",
+    "Low mode softens fine details and reduces idle frame rate; balanced and quality remain selectable",
+    "Working-set values vary with caching and reclamation; private commit reduction is not equivalent to physical RAM reduction",
+    "GPU timing internal API was not patched or claimed disabled"
+  ],
+  "origin": "Historical pre-portability local integration measurements; not a clean-checkout benchmark or a physical camera/OBS encode test",
+  "verification": {
+    "regressions": 118,
+    "failed": 0,
+    "originalModelUnchanged": true
+  },
+  "samples": [
+    {
+      "tag": "baseline-idle",
+      "seconds": 12.52,
+      "logicalCores": 16,
+      "cpuOneCorePercent": 143.81,
+      "cpuSystemPercent": 8.99,
+      "privateMiB": 1731.67,
+      "workingSetMiB": 1209.51,
+      "cpuPrecision": "legacy integer-rounded CPU deltas; approximate only"
+    },
+    {
+      "tag": "baseline-idle-repeat",
+      "seconds": 12.54,
+      "logicalCores": 16,
+      "cpuOneCorePercent": 79.73,
+      "cpuSystemPercent": 4.98,
+      "privateMiB": 1731.15,
+      "workingSetMiB": 765.26,
+      "cpuPrecision": "legacy integer-rounded CPU deltas; approximate only"
+    },
+    {
+      "tag": "baseline-active",
+      "seconds": 12.51,
+      "logicalCores": 16,
+      "cpuOneCorePercent": 63.93,
+      "cpuSystemPercent": 4,
+      "privateMiB": 1739.75,
+      "workingSetMiB": 784,
+      "cpuPrecision": "legacy integer-rounded CPU deltas; approximate only"
+    },
+    {
+      "tag": "optimized-idle",
+      "seconds": 12.44,
+      "logicalCores": 16,
+      "cpuOneCorePercent": 8.04,
+      "cpuSystemPercent": 0.5,
+      "privateMiB": 493.66,
+      "workingSetMiB": 922.41,
+      "cpuPrecision": "legacy integer-rounded CPU deltas; approximate only"
+    },
+    {
+      "tag": "optimized-active",
+      "seconds": 12.51,
+      "logicalCores": 16,
+      "cpuOneCorePercent": 15.99,
+      "cpuSystemPercent": 1,
+      "privateMiB": 492.19,
+      "workingSetMiB": 898.61,
+      "cpuPrecision": "legacy integer-rounded CPU deltas; approximate only"
+    },
+    {
+      "tag": "optimized-normal-idle",
+      "seconds": 20.38,
+      "logicalCores": 16,
+      "cpuOneCorePercent": 9.81,
+      "cpuSystemPercent": 0.61,
+      "privateMiB": 550.79,
+      "workingSetMiB": 864.42,
+      "cpuPrecision": "legacy integer-rounded CPU deltas; approximate only"
+    },
+    {
+      "tag": "optimized-normal-idle-precise",
+      "seconds": 20.44,
+      "logicalCores": 16,
+      "cpuOneCorePercent": 4.43,
+      "cpuSystemPercent": 0.28,
+      "privateMiB": 450.85,
+      "workingSetMiB": 628.54,
+      "cpuPrecision": "double counter deltas"
+    },
+    {
+      "tag": "optimized-final-idle",
+      "seconds": 20.42,
+      "logicalCores": 16,
+      "cpuOneCorePercent": 11.09,
+      "cpuSystemPercent": 0.69,
+      "privateMiB": 550.47,
+      "workingSetMiB": 858.17,
+      "cpuPrecision": "double counter deltas"
+    },
+    {
+      "tag": "optimized-final-active",
+      "seconds": 12.4,
+      "logicalCores": 16,
+      "cpuOneCorePercent": 17.65,
+      "cpuSystemPercent": 1.1,
+      "privateMiB": 451.48,
+      "workingSetMiB": 706.38,
+      "cpuPrecision": "double counter deltas"
+    }
+  ]
+}

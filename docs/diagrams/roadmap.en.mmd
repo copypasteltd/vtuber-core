@@ -1,0 +1,21 @@
+gantt
+    title VTuber Core — estimated roadmap
+    dateFormat YYYY-MM-DD
+    axisFormat %m-%d
+    todayMarker off
+    section Planning
+        Planning baseline :milestone, baseline, 2026-12-03, 0d
+    section A · Human rear-camera evidence
+        Manual rear-camera accuracy matrix :crit, a1, 2026-12-03, 3d
+        Long-load and recovery sessions :crit, a2, after a1, 4d
+        Input evidence checkpoint :milestone, crit, a3, after a2, 0d
+    section B · Model compatibility
+        Third-party model compatibility matrix :b1, 2026-12-03, 2d
+        Import render and parameter checks :b2, after b1, 4d
+        Model evidence checkpoint :milestone, b3, after b2, 0d
+    section C · Devices installer and release
+        Cross-device and installer matrix :c1, 2026-12-03, 3d
+        Installer and setup improvements :c2, after c1, 4d
+        Release hardening and regression :crit, c3, after a3 b3 c2, 3d
+        Contingency and evidence review :crit, buffer, after c3, 2d
+        Release readiness decision :milestone, crit, decision, after buffer, 0d

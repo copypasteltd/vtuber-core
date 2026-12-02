@@ -1,0 +1,85 @@
+{
+  "scope": "documentation graph, dates and file consistency; no physical camera or runtime performance measurements",
+  "native_drawio_export": false,
+  "native_mermaid_render": false,
+  "preview_method": "custom SVG and Pillow from shared definitions",
+  "languages": {
+    "en": {
+      "graph": {
+        "nodes": 12,
+        "edges": 16,
+        "provenance_paths_and_lines_exist": true,
+        "edge_geometry_valid": true
+      },
+      "svg_xml": "parsed both static previews",
+      "roadmap": {
+        "tasks": 12,
+        "dependency_dates_consistent": true,
+        "mermaid_structure": "checked task grammar and dependency resolution; native parser/render not run",
+        "calendar_events": 12,
+        "calendar_date_parity": true,
+        "rfc5545_line_folding": true
+      },
+      "structure": {
+        "exit_code": 0,
+        "output": "0 error(s), 0 warning(s)\nscore: 0 (0 through-vertex, 0 crossings, 0 overlaps)",
+        "stderr": ""
+      },
+      "semantic": {
+        "exit_code": 0,
+        "output": "",
+        "stderr": ""
+      },
+      "review": {
+        "exit_code": 0,
+        "output": "",
+        "stderr": ""
+      },
+      "semantic_findings": {
+        "profile": "code",
+        "errors": 0,
+        "warnings": 0,
+        "findings": []
+      }
+    },
+    "zh": {
+      "graph": {
+        "nodes": 12,
+        "edges": 16,
+        "provenance_paths_and_lines_exist": true,
+        "edge_geometry_valid": true
+      },
+      "svg_xml": "parsed both static previews",
+      "roadmap": {
+        "tasks": 12,
+        "dependency_dates_consistent": true,
+        "mermaid_structure": "checked task grammar and dependency resolution; native parser/render not run",
+        "calendar_events": 12,
+        "calendar_date_parity": true,
+        "rfc5545_line_folding": true
+      },
+      "structure": {
+        "exit_code": 0,
+        "output": "0 error(s), 0 warning(s)\nscore: 0 (0 through-vertex, 0 crossings, 0 overlaps)",
+        "stderr": ""
+      },
+      "semantic": {
+        "exit_code": 0,
+        "output": "",
+        "stderr": ""
+      },
+      "review": {
+        "exit_code": 0,
+        "output": "",
+        "stderr": ""
+      },
+      "semantic_findings": {
+        "profile": "code",
+        "errors": 0,
+        "warnings": 0,
+        "findings": []
+      }
+    }
+  },
+  "review_interpretation": "Broad review reports intentional asynchronous control/event cycles and graph articulation points. They are prompts, not measured runtime defects."
+}

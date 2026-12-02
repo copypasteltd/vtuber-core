@@ -24,3 +24,7 @@ Thumbs.db
 *.key
 *credentials*.json
 # Only curated evidence and screenshots belong under docs
+# Renderer sourcemaps are regenerated locally
+compatibility-checks/pink-mochi/web/lib/*.map
+# Transient Python package-test directories
+apps/pink-stage/tests/model-package-*/

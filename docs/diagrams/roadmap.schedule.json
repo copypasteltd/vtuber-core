@@ -1,0 +1,200 @@
+{
+  "start": "2026-12-03",
+  "readiness_decision": "2026-12-15",
+  "calendar": "all-day dates, no timezone conversion, exclusive event ends",
+  "status": "planning estimate, not completed or committed",
+  "tasks": [
+    {
+      "id": "baseline",
+      "labels": {
+        "en": "Planning baseline",
+        "zh": "计划基线"
+      },
+      "start": "2026-12-03",
+      "end_exclusive": "2026-12-03",
+      "duration_days": 0,
+      "dependencies": [],
+      "milestone": true,
+      "critical": false,
+      "status": "estimate"
+    },
+    {
+      "id": "a1",
+      "labels": {
+        "en": "Manual rear-camera accuracy matrix",
+        "zh": "手动后摄准确性矩阵"
+      },
+      "start": "2026-12-03",
+      "end_exclusive": "2026-12-06",
+      "duration_days": 3,
+      "dependencies": [
+        "baseline"
+      ],
+      "milestone": false,
+      "critical": true,
+      "status": "estimate"
+    },
+    {
+      "id": "a2",
+      "labels": {
+        "en": "Long-load and recovery sessions",
+        "zh": "长时负载与恢复验证"
+      },
+      "start": "2026-12-06",
+      "end_exclusive": "2026-12-10",
+      "duration_days": 4,
+      "dependencies": [
+        "a1"
+      ],
+      "milestone": false,
+      "critical": true,
+      "status": "estimate"
+    },
+    {
+      "id": "a3",
+      "labels": {
+        "en": "Input evidence checkpoint",
+        "zh": "输入证据检查点"
+      },
+      "start": "2026-12-10",
+      "end_exclusive": "2026-12-10",
+      "duration_days": 0,
+      "dependencies": [
+        "a2"
+      ],
+      "milestone": true,
+      "critical": true,
+      "status": "estimate"
+    },
+    {
+      "id": "b1",
+      "labels": {
+        "en": "Third-party model compatibility matrix",
+        "zh": "第三方模型兼容矩阵"
+      },
+      "start": "2026-12-03",
+      "end_exclusive": "2026-12-05",
+      "duration_days": 2,
+      "dependencies": [
+        "baseline"
+      ],
+      "milestone": false,
+      "critical": false,
+      "status": "estimate"
+    },
+    {
+      "id": "b2",
+      "labels": {
+        "en": "Import render and parameter checks",
+        "zh": "导入渲染与参数检查"
+      },
+      "start": "2026-12-05",
+      "end_exclusive": "2026-12-09",
+      "duration_days": 4,
+      "dependencies": [
+        "b1"
+      ],
+      "milestone": false,
+      "critical": false,
+      "status": "estimate"
+    },
+    {
+      "id": "b3",
+      "labels": {
+        "en": "Model evidence checkpoint",
+        "zh": "模型证据检查点"
+      },
+      "start": "2026-12-09",
+      "end_exclusive": "2026-12-09",
+      "duration_days": 0,
+      "dependencies": [
+        "b2"
+      ],
+      "milestone": true,
+      "critical": false,
+      "status": "estimate"
+    },
+    {
+      "id": "c1",
+      "labels": {
+        "en": "Cross-device and installer matrix",
+        "zh": "跨设备与安装器矩阵"
+      },
+      "start": "2026-12-03",
+      "end_exclusive": "2026-12-06",
+      "duration_days": 3,
+      "dependencies": [
+        "baseline"
+      ],
+      "milestone": false,
+      "critical": false,
+      "status": "estimate"
+    },
+    {
+      "id": "c2",
+      "labels": {
+        "en": "Installer and setup improvements",
+        "zh": "安装器与启动改善"
+      },
+      "start": "2026-12-06",
+      "end_exclusive": "2026-12-10",
+      "duration_days": 4,
+      "dependencies": [
+        "c1"
+      ],
+      "milestone": false,
+      "critical": false,
+      "status": "estimate"
+    },
+    {
+      "id": "c3",
+      "labels": {
+        "en": "Release hardening and regression",
+        "zh": "发布加固与回归"
+      },
+      "start": "2026-12-10",
+      "end_exclusive": "2026-12-13",
+      "duration_days": 3,
+      "dependencies": [
+        "a3",
+        "b3",
+        "c2"
+      ],
+      "milestone": false,
+      "critical": true,
+      "status": "estimate"
+    },
+    {
+      "id": "buffer",
+      "labels": {
+        "en": "Contingency and evidence review",
+        "zh": "缓冲与证据复核"
+      },
+      "start": "2026-12-13",
+      "end_exclusive": "2026-12-15",
+      "duration_days": 2,
+      "dependencies": [
+        "c3"
+      ],
+      "milestone": false,
+      "critical": true,
+      "status": "estimate"
+    },
+    {
+      "id": "decision",
+      "labels": {
+        "en": "Release readiness decision",
+        "zh": "发布就绪性决策"
+      },
+      "start": "2026-12-15",
+      "end_exclusive": "2026-12-15",
+      "duration_days": 0,
+      "dependencies": [
+        "buffer"
+      ],
+      "milestone": true,
+      "critical": true,
+      "status": "estimate"
+    }
+  ]
+}

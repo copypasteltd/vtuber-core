@@ -1,0 +1,19 @@
+{
+  "kind": "Electron standalone HTML smoke check; separate from Archify official browser-check",
+  "sourceRevision": "b58ef48d0023ff16180ac066dc74c21305b2009a",
+  "facts": {
+    "title": "VTuber Core · local runtime Diagram",
+    "svg": 2,
+    "bodyText": true,
+    "width": 1584,
+    "overflow": false,
+    "theme": "light",
+    "themeButton": true
+  },
+  "themeAfter": "dark",
+  "themeToggleWorks": true,
+  "errors": [],
+  "passed": true,
+  "officialBrowserCheck": "failed: local Chrome/Edge DevTools pipe startup environment",
+  "cameraOpened": false
+}

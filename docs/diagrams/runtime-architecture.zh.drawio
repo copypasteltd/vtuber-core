@@ -1,0 +1,161 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram id="runtime-zh" name="Runtime architecture ZH">
+    <mxGraphModel dx="1540" dy="1240" grid="1" gridSize="10" page="1" pageWidth="1540" pageHeight="1240" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="local-boundary" value="运行时架构图 · Runtime architecture diagram&lt;br&gt;&lt;span style=&quot;font-size:12px&quot;&gt;本地处理 · 手动输入 · 无云端服务&lt;/span&gt;" style="swimlane;startSize=100;container=1;pointerEvents=0;html=1;convertToSvg=1;fontSize=24;fontStyle=1;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#c5ccd6;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="0" y="0" width="1540" height="1240" />
+        </mxCell>
+        <mxCell data-model-id="camera-video" data-kind="dataflow" data-properties="{&quot;protocol&quot;: &quot;MediaStream&quot;}" data-provenance="{&quot;path&quot;: &quot;apps/pink-stage/web/control.mjs&quot;, &quot;line&quot;: 701}" id="camera-video" value="视频轨道" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;endArrow=classic;html=1;convertToSvg=1;strokeColor=#53677f;fontColor=#24364b;fontSize=11;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="local-boundary" source="webcam" target="control">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell data-model-id="phone-window" data-kind="dataflow" data-properties="{&quot;protocol&quot;: &quot;Windows ImageGrab + stdio JPEG&quot;}" data-provenance="{&quot;path&quot;: &quot;apps/pink-stage/phone-window-frames.py&quot;, &quot;line&quot;: 147}" id="phone-window" value="窗口像素" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;endArrow=classic;html=1;convertToSvg=1;strokeColor=#53677f;fontColor=#24364b;fontSize=11;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="local-boundary" source="phone" target="phone-bridge">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell data-model-id="phone-http" data-kind="dataflow" data-properties="{&quot;protocol&quot;: &quot;HTTP image/jpeg&quot;}" data-provenance="{&quot;path&quot;: &quot;apps/pink-stage/web/control.mjs&quot;, &quot;line&quot;: 461}" id="phone-http" value="GET JPEG /api/phone/frame" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;endArrow=classic;html=1;convertToSvg=1;strokeColor=#53677f;fontColor=#24364b;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0.0;entryX=0.14814814814814814;entryY=1.0;" edge="1" parent="local-boundary" source="phone-bridge" target="control">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="545" y="315" />
+              <mxPoint x="450" y="315" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell data-model-id="bitmap" data-kind="dataflow" data-properties="{&quot;protocol&quot;: &quot;postMessage transferable&quot;}" data-provenance="{&quot;path&quot;: &quot;apps/pink-stage/web/control.mjs&quot;, &quot;line&quot;: 548}" id="bitmap" value="bitmap" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;endArrow=classic;html=1;convertToSvg=1;strokeColor=#53677f;fontColor=#24364b;fontSize=11;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.4090909090909091;entryX=0.0;entryY=0.4090909090909091;" edge="1" parent="local-boundary" source="control" target="worker">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell data-model-id="landmarks" data-kind="dataflow" data-properties="{&quot;protocol&quot;: &quot;postMessage result&quot;}" data-provenance="{&quot;path&quot;: &quot;apps/pink-stage/web/face-worker.mjs&quot;, &quot;line&quot;: 38}" id="landmarks" value="识别结果" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;endArrow=classic;html=1;convertToSvg=1;strokeColor=#53677f;fontColor=#24364b;fontSize=11;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="local-boundary" source="worker" target="mapping">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell data-model-id="tracking-json" data-kind="dataflow" data-properties="{&quot;protocol&quot;: &quot;HTTP JSON /api/tracking&quot;}" data-provenance="{&quot;path&quot;: &quot;apps/pink-stage/web/control.mjs&quot;, &quot;line&quot;: 220}" id="tracking-json" value="POST 映射参数" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;endArrow=classic;html=1;convertToSvg=1;strokeColor=#53677f;fontColor=#24364b;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;" edge="1" parent="local-boundary" source="mapping" target="api">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell data-model-id="lifecycle" data-kind="dataflow" data-properties="{&quot;protocol&quot;: &quot;HTTP JSON owner/session&quot;}" data-provenance="{&quot;path&quot;: &quot;apps/pink-stage/web/control.mjs&quot;, &quot;line&quot;: 205}" id="lifecycle" value="启动 / 续期 / 命令" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;endArrow=classic;html=1;convertToSvg=1;strokeColor=#53677f;fontColor=#24364b;fontSize=11;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.7727272727272727;entryX=0.16666666666666666;entryY=1.0;" edge="1" parent="local-boundary" source="control" target="api">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="720" y="225" />
+              <mxPoint x="720" y="575" />
+              <mxPoint x="1155" y="575" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell data-model-id="manage-phone" data-kind="dataflow" data-properties="{&quot;protocol&quot;: &quot;Local call + child stdio&quot;}" data-provenance="{&quot;path&quot;: &quot;apps/pink-stage/server.mjs&quot;, &quot;line&quot;: 445}" id="manage-phone" value="按 owner 启停 helper" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;endArrow=classic;html=1;convertToSvg=1;strokeColor=#53677f;fontColor=#24364b;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.0;exitY=0.5;entryX=1.0;entryY=0.5;" edge="1" parent="local-boundary" source="api" target="phone-bridge">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell data-model-id="accept-state" data-kind="dataflow" data-properties="{&quot;protocol&quot;: &quot;In-process state mutation&quot;}" data-provenance="{&quot;path&quot;: &quot;apps/pink-stage/server.mjs&quot;, &quot;line&quot;: 487}" id="accept-state" value="清洗并接受" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;endArrow=classic;html=1;convertToSvg=1;strokeColor=#53677f;fontColor=#24364b;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;" edge="1" parent="local-boundary" source="api" target="relay">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell data-model-id="sse-control" data-kind="dataflow" data-properties="{&quot;protocol&quot;: &quot;HTTP text/event-stream&quot;}" data-provenance="{&quot;path&quot;: &quot;apps/pink-stage/web/control.mjs&quot;, &quot;line&quot;: 910}" id="sse-control" value="SSE 状态" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;endArrow=classic;html=1;convertToSvg=1;strokeColor=#53677f;fontColor=#24364b;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.0;exitY=0.22727272727272727;entryX=0.0;entryY=0.7727272727272727;" edge="1" parent="local-boundary" source="relay" target="control">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1060" y="685" />
+              <mxPoint x="1060" y="620" />
+              <mxPoint x="360" y="620" />
+              <mxPoint x="360" y="225" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell data-model-id="sse-stage" data-kind="dataflow" data-properties="{&quot;protocol&quot;: &quot;HTTP text/event-stream&quot;}" data-provenance="{&quot;path&quot;: &quot;apps/pink-stage/web/stage.mjs&quot;, &quot;line&quot;: 405}" id="sse-stage" value="SSE 状态" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;endArrow=classic;html=1;convertToSvg=1;strokeColor=#53677f;fontColor=#24364b;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.0;exitY=0.7727272727272727;entryX=1.0;entryY=0.7727272727272727;" edge="1" parent="local-boundary" source="relay" target="stage">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell data-model-id="stage-display" data-kind="dataflow" data-properties="{&quot;protocol&quot;: &quot;Electron loadURL / OBS browser source&quot;}" data-provenance="{&quot;path&quot;: &quot;apps/pink-stage/desktop/main.cjs&quot;, &quot;line&quot;: 1306}" id="stage-display" value="画面" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;endArrow=classic;html=1;convertToSvg=1;strokeColor=#53677f;fontColor=#24364b;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.0;exitY=0.5;entryX=1.0;entryY=0.5;" edge="1" parent="local-boundary" source="stage" target="outputs">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell data-model-id="models-api" data-kind="dataflow" data-properties="{&quot;protocol&quot;: &quot;Local library call&quot;}" data-provenance="{&quot;path&quot;: &quot;apps/pink-stage/server.mjs&quot;, &quot;line&quot;: 215}" id="models-api" value="模型接口" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;endArrow=classic;html=1;convertToSvg=1;strokeColor=#53677f;fontColor=#24364b;fontSize=11;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.7727272727272727;entryX=0.8888888888888888;entryY=0.0;" edge="1" parent="local-boundary" source="api" target="library">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1410" y="465" />
+              <mxPoint x="1410" y="900" />
+              <mxPoint x="1000" y="900" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell data-model-id="model-assets" data-kind="dataflow" data-properties="{&quot;protocol&quot;: &quot;HTTP model entry/assets&quot;}" data-provenance="{&quot;path&quot;: &quot;apps/pink-stage/web/stage.mjs&quot;, &quot;line&quot;: 374}" id="model-assets" value="HTTP 模型资源" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;endArrow=classic;html=1;convertToSvg=1;strokeColor=#53677f;fontColor=#24364b;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.6851851851851852;exitY=0.0;entryX=0.6851851851851852;entryY=1.0;" edge="1" parent="local-boundary" source="library" target="stage">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell data-model-id="model-store" data-kind="dataflow" data-properties="{&quot;protocol&quot;: &quot;Filesystem atomic rename&quot;}" data-provenance="{&quot;path&quot;: &quot;apps/pink-stage/model-library.mjs&quot;, &quot;line&quot;: 390}" id="model-store" value="文件" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;endArrow=classic;html=1;convertToSvg=1;strokeColor=#53677f;fontColor=#24364b;fontSize=11;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;" edge="1" parent="local-boundary" source="library" target="persistence">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell data-model-id="settings-store" data-kind="dataflow" data-properties="{&quot;protocol&quot;: &quot;Filesystem atomic rename&quot;}" data-provenance="{&quot;path&quot;: &quot;apps/pink-stage/server.mjs&quot;, &quot;line&quot;: 373}" id="settings-store" value="设置 / 配置档" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;endArrow=classic;html=1;convertToSvg=1;strokeColor=#53677f;fontColor=#24364b;fontSize=11;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.22727272727272727;entryX=1.0;entryY=0.5;" edge="1" parent="local-boundary" source="api" target="persistence">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1460" y="405" />
+              <mxPoint x="1460" y="1015" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell data-model-id="webcam" data-kind="module" data-properties="{&quot;trust_boundary&quot;: &quot;browser.device&quot;, &quot;scope&quot;: &quot;local-only&quot;, &quot;implementation&quot;: &quot;source-reviewed&quot;}" data-source-label="所选普通摄像头" data-provenance="{&quot;path&quot;: &quot;apps/pink-stage/web/control.mjs&quot;, &quot;line&quot;: 667, &quot;evidence_id&quot;: &quot;E01&quot;}" id="webcam" value="&lt;b&gt;所选普通摄像头&lt;/b&gt;&lt;br&gt;手动授权视频；不采集音频&lt;br&gt;&lt;span style=&quot;font-size:10px&quot;&gt;EVIDENCE E01 · control.mjs:667&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#182536;fontSize=14;fontFamily=Microsoft YaHei;spacing=8;" vertex="1" parent="local-boundary">
+          <mxGeometry as="geometry" x="60" y="140" width="270" height="110" />
+        </mxCell>
+        <mxCell data-model-id="phone" data-kind="module" data-properties="{&quot;trust_boundary&quot;: &quot;device.usb&quot;, &quot;scope&quot;: &quot;local-only&quot;, &quot;implementation&quot;: &quot;source-reviewed&quot;}" data-source-label="USB 手机后摄预览" data-provenance="{&quot;path&quot;: &quot;apps/pink-stage/phone-window-frames.py&quot;, &quot;line&quot;: 75, &quot;evidence_id&quot;: &quot;E02&quot;}" id="phone" value="&lt;b&gt;USB 手机后摄预览&lt;/b&gt;&lt;br&gt;scrcpy 窗口；用户明确启动&lt;br&gt;&lt;span style=&quot;font-size:10px&quot;&gt;EVIDENCE E02 · phone-window-frames.py:75&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#182536;fontSize=14;fontFamily=Microsoft YaHei;spacing=8;" vertex="1" parent="local-boundary">
+          <mxGeometry as="geometry" x="60" y="380" width="270" height="110" />
+        </mxCell>
+        <mxCell data-model-id="phone-bridge" data-kind="module" data-properties="{&quot;trust_boundary&quot;: &quot;host.helper&quot;, &quot;scope&quot;: &quot;local-only&quot;, &quot;implementation&quot;: &quot;source-reviewed&quot;}" data-source-label="手机帧桥接" data-provenance="{&quot;path&quot;: &quot;apps/pink-stage/phone-input.mjs&quot;, &quot;line&quot;: 89, &quot;evidence_id&quot;: &quot;E03&quot;}" id="phone-bridge" value="&lt;b&gt;手机帧桥接&lt;/b&gt;&lt;br&gt;Python 窗口采集 + Node 最新帧&lt;br&gt;&lt;span style=&quot;font-size:10px&quot;&gt;EVIDENCE E03 · phone-input.mjs:89&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontColor=#182536;fontSize=14;fontFamily=Microsoft YaHei;spacing=8;" vertex="1" parent="local-boundary">
+          <mxGeometry as="geometry" x="410" y="380" width="270" height="110" />
+        </mxCell>
+        <mxCell data-model-id="control" data-kind="module" data-properties="{&quot;trust_boundary&quot;: &quot;browser.control&quot;, &quot;scope&quot;: &quot;local-only&quot;, &quot;implementation&quot;: &quot;source-reviewed&quot;}" data-source-label="控制页 renderer" data-provenance="{&quot;path&quot;: &quot;apps/pink-stage/web/control.mjs&quot;, &quot;line&quot;: 448, &quot;evidence_id&quot;: &quot;E04&quot;}" id="control" value="&lt;b&gt;控制页 renderer&lt;/b&gt;&lt;br&gt;原始预览 + 手动输入生命周期&lt;br&gt;&lt;span style=&quot;font-size:10px&quot;&gt;EVIDENCE E04 · control.mjs:448&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#182536;fontSize=14;fontFamily=Microsoft YaHei;spacing=8;" vertex="1" parent="local-boundary">
+          <mxGeometry as="geometry" x="410" y="140" width="270" height="110" />
+        </mxCell>
+        <mxCell data-model-id="worker" data-kind="module" data-properties="{&quot;trust_boundary&quot;: &quot;browser.worker&quot;, &quot;scope&quot;: &quot;local-only&quot;, &quot;implementation&quot;: &quot;source-reviewed&quot;}" data-source-label="人脸识别 Worker" data-provenance="{&quot;path&quot;: &quot;apps/pink-stage/web/face-worker.mjs&quot;, &quot;line&quot;: 7, &quot;evidence_id&quot;: &quot;E05&quot;}" id="worker" value="&lt;b&gt;人脸识别 Worker&lt;/b&gt;&lt;br&gt;本地 MediaPipe CPU / VIDEO&lt;br&gt;&lt;span style=&quot;font-size:10px&quot;&gt;EVIDENCE E05 · face-worker.mjs:7&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontColor=#182536;fontSize=14;fontFamily=Microsoft YaHei;spacing=8;" vertex="1" parent="local-boundary">
+          <mxGeometry as="geometry" x="760" y="140" width="270" height="110" />
+        </mxCell>
+        <mxCell data-model-id="mapping" data-kind="module" data-properties="{&quot;trust_boundary&quot;: &quot;browser.control&quot;, &quot;scope&quot;: &quot;local-only&quot;, &quot;implementation&quot;: &quot;source-reviewed&quot;}" data-source-label="面部参数映射" data-provenance="{&quot;path&quot;: &quot;apps/pink-stage/web/control.mjs&quot;, &quot;line&quot;: 384, &quot;evidence_id&quot;: &quot;E06&quot;}" id="mapping" value="&lt;b&gt;面部参数映射&lt;/b&gt;&lt;br&gt;中性校准；身体角度为头部代理&lt;br&gt;&lt;span style=&quot;font-size:10px&quot;&gt;EVIDENCE E06 · control.mjs:384&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#182536;fontSize=14;fontFamily=Microsoft YaHei;spacing=8;" vertex="1" parent="local-boundary">
+          <mxGeometry as="geometry" x="1110" y="140" width="270" height="110" />
+        </mxCell>
+        <mxCell data-model-id="api" data-kind="module" data-properties="{&quot;trust_boundary&quot;: &quot;host.loopback&quot;, &quot;scope&quot;: &quot;local-only&quot;, &quot;implementation&quot;: &quot;source-reviewed&quot;}" data-source-label="本机 owner/session API" data-provenance="{&quot;path&quot;: &quot;apps/pink-stage/server.mjs&quot;, &quot;line&quot;: 428, &quot;evidence_id&quot;: &quot;E07&quot;}" id="api" value="&lt;b&gt;本机 owner/session API&lt;/b&gt;&lt;br&gt;能力凭据 + owner + sequence&lt;br&gt;&lt;span style=&quot;font-size:10px&quot;&gt;EVIDENCE E07 · server.mjs:428&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontColor=#182536;fontSize=14;fontFamily=Microsoft YaHei;spacing=8;" vertex="1" parent="local-boundary">
+          <mxGeometry as="geometry" x="1110" y="380" width="270" height="110" />
+        </mxCell>
+        <mxCell data-model-id="relay" data-kind="module" data-properties="{&quot;trust_boundary&quot;: &quot;host.loopback&quot;, &quot;scope&quot;: &quot;local-only&quot;, &quot;implementation&quot;: &quot;source-reviewed&quot;}" data-source-label="共享状态 + SSE" data-provenance="{&quot;path&quot;: &quot;apps/pink-stage/server.mjs&quot;, &quot;line&quot;: 124, &quot;evidence_id&quot;: &quot;E08&quot;}" id="relay" value="&lt;b&gt;共享状态 + SSE&lt;/b&gt;&lt;br&gt;仅参数、命令、布局等状态&lt;br&gt;&lt;span style=&quot;font-size:10px&quot;&gt;EVIDENCE E08 · server.mjs:124&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontColor=#182536;fontSize=14;fontFamily=Microsoft YaHei;spacing=8;" vertex="1" parent="local-boundary">
+          <mxGeometry as="geometry" x="1110" y="660" width="270" height="110" />
+        </mxCell>
+        <mxCell data-model-id="stage" data-kind="module" data-properties="{&quot;trust_boundary&quot;: &quot;browser.stage&quot;, &quot;scope&quot;: &quot;local-only&quot;, &quot;implementation&quot;: &quot;source-reviewed&quot;}" data-source-label="舞台 renderer" data-provenance="{&quot;path&quot;: &quot;apps/pink-stage/web/stage.mjs&quot;, &quot;line&quot;: 276, &quot;evidence_id&quot;: &quot;E09&quot;}" id="stage" value="&lt;b&gt;舞台 renderer&lt;/b&gt;&lt;br&gt;MochiView；加载模型、限幅与平滑&lt;br&gt;&lt;span style=&quot;font-size:10px&quot;&gt;EVIDENCE E09 · stage.mjs:276&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#182536;fontSize=14;fontFamily=Microsoft YaHei;spacing=8;" vertex="1" parent="local-boundary">
+          <mxGeometry as="geometry" x="760" y="660" width="270" height="110" />
+        </mxCell>
+        <mxCell data-model-id="outputs" data-kind="module" data-properties="{&quot;trust_boundary&quot;: &quot;host.output&quot;, &quot;scope&quot;: &quot;local-only&quot;, &quot;implementation&quot;: &quot;source-reviewed&quot;}" data-source-label="桌面 / OBS 输出" data-provenance="{&quot;path&quot;: &quot;apps/pink-stage/desktop/main.cjs&quot;, &quot;line&quot;: 1208, &quot;evidence_id&quot;: &quot;E10&quot;}" id="outputs" value="&lt;b&gt;桌面 / OBS 输出&lt;/b&gt;&lt;br&gt;透明 Electron 窗口 / 浏览器来源&lt;br&gt;&lt;span style=&quot;font-size:10px&quot;&gt;EVIDENCE E10 · main.cjs:1208&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#182536;fontSize=14;fontFamily=Microsoft YaHei;spacing=8;" vertex="1" parent="local-boundary">
+          <mxGeometry as="geometry" x="410" y="660" width="270" height="110" />
+        </mxCell>
+        <mxCell data-model-id="library" data-kind="module" data-properties="{&quot;trust_boundary&quot;: &quot;host.loopback&quot;, &quot;scope&quot;: &quot;local-only&quot;, &quot;implementation&quot;: &quot;source-reviewed&quot;}" data-source-label="模型库 + 归档 helper" data-provenance="{&quot;path&quot;: &quot;apps/pink-stage/model-library.mjs&quot;, &quot;line&quot;: 97, &quot;evidence_id&quot;: &quot;E11&quot;}" id="library" value="&lt;b&gt;模型库 + 归档 helper&lt;/b&gt;&lt;br&gt;model-library.mjs + model-package.py&lt;br&gt;&lt;span style=&quot;font-size:10px&quot;&gt;EVIDENCE E11 · model-library.mjs:97&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontColor=#182536;fontSize=14;fontFamily=Microsoft YaHei;spacing=8;" vertex="1" parent="local-boundary">
+          <mxGeometry as="geometry" x="760" y="960" width="270" height="110" />
+        </mxCell>
+        <mxCell data-model-id="persistence" data-kind="module" data-properties="{&quot;trust_boundary&quot;: &quot;host.files&quot;, &quot;scope&quot;: &quot;local-only&quot;, &quot;implementation&quot;: &quot;source-reviewed&quot;}" data-source-label="本地持久化" data-provenance="{&quot;path&quot;: &quot;apps/pink-stage/server.mjs&quot;, &quot;line&quot;: 33, &quot;evidence_id&quot;: &quot;E12&quot;}" id="persistence" value="&lt;b&gt;本地持久化&lt;/b&gt;&lt;br&gt;布局、调参、配置档与模型文件&lt;br&gt;&lt;span style=&quot;font-size:10px&quot;&gt;EVIDENCE E12 · server.mjs:33&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#182536;fontSize=14;fontFamily=Microsoft YaHei;spacing=8;" vertex="1" parent="local-boundary">
+          <mxGeometry as="geometry" x="1110" y="960" width="270" height="110" />
+        </mxCell>
+        <mxCell id="legend" value="蓝：renderer | 紫：Worker | 橙：本机服务 | 绿：文件 | 灰：输入/输出" style="text;container=1;html=1;convertToSvg=1;align=left;fontSize=13;fontColor=#24364b;strokeColor=none;fillColor=none;" vertex="1" parent="local-boundary">
+          <mxGeometry as="geometry" x="60" y="1125" width="1370" height="30" />
+        </mxCell>
+        <mxCell id="legend-child" parent="legend" />
+        <mxCell id="frame-note" value="原始帧不经过 SSE。JPEG：/api/phone/frame；SSE：仅状态与参数。" style="text;container=1;html=1;convertToSvg=1;align=left;fontSize=13;fontColor=#24364b;strokeColor=none;fillColor=none;" vertex="1" parent="local-boundary">
+          <mxGeometry as="geometry" x="60" y="1160" width="1370" height="30" />
+        </mxCell>
+        <mxCell id="frame-note-child" parent="frame-note" />
+        <mxCell id="preview-note" value="静态预览来自相同 IR；draw.io CLI 缺失。完整证据见 ARCHITECTURE.md。" style="text;container=1;html=1;convertToSvg=1;align=left;fontSize=13;fontColor=#24364b;strokeColor=none;fillColor=none;" vertex="1" parent="local-boundary">
+          <mxGeometry as="geometry" x="60" y="1190" width="1370" height="30" />
+        </mxCell>
+        <mxCell id="preview-note-child" parent="preview-note" />
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

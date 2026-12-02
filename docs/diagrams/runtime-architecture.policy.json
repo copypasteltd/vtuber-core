@@ -1,0 +1,7 @@
+{
+  "rules": [
+    "no-orphans",
+    "trust-boundaries-use-protocol",
+    "accessible-contrast"
+  ]
+}

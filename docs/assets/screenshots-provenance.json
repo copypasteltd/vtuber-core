@@ -1,0 +1,99 @@
+{
+  "capturedAt": "2026-12-02T20:23:02.905Z",
+  "kind": "Actual Pink Stage application renders",
+  "cameraOpened": false,
+  "microphoneOpened": false,
+  "scope": "Portable repository runtime with installed pinned Electron45.6.0; no physical-camera or OBS-encoding claim",
+  "redactions": [
+    "Local capability-bearing OBS address replaced by placeholder before capture"
+  ],
+  "background": "Desktop overlay backdrop is deliberately authored documentation content; avatar and native editor are actual runtime",
+  "records": [
+    {
+      "file": "control-overview.png",
+      "width": 1404,
+      "height": 1001,
+      "source": "Actual Electron renderer capture, camera closed"
+    },
+    {
+      "file": "model-library.png",
+      "width": 1404,
+      "height": 1001,
+      "source": "Actual Electron renderer capture, camera closed"
+    },
+    {
+      "file": "expressions.png",
+      "width": 1404,
+      "height": 1001,
+      "source": "Actual Electron renderer capture, camera closed"
+    },
+    {
+      "file": "stage-transparent.png",
+      "width": 720,
+      "height": 874,
+      "source": "Actual Electron renderer capture, camera closed"
+    },
+    {
+      "file": "example-neutral.png",
+      "width": 720,
+      "height": 874,
+      "source": "Actual Electron renderer capture, camera closed"
+    },
+    {
+      "file": "example-smile.png",
+      "width": 720,
+      "height": 874,
+      "source": "Actual Electron renderer capture, camera closed"
+    },
+    {
+      "file": "example-wink.png",
+      "width": 720,
+      "height": 874,
+      "source": "Actual Electron renderer capture, camera closed"
+    },
+    {
+      "file": "desktop-overlay.png",
+      "source": "Actual native overlay over a controlled illustrative background; screen crop",
+      "width": 1280,
+      "height": 880
+    },
+    {
+      "file": "desktop-edit.png",
+      "source": "Actual eight-handle native editor over controlled illustrative background",
+      "width": 1280,
+      "height": 880
+    }
+  ],
+  "examplePresets": [
+    {
+      "name": "neutral",
+      "file": "example-neutral.png"
+    },
+    {
+      "name": "smile",
+      "file": "example-smile.png"
+    },
+    {
+      "name": "wink",
+      "file": "example-wink.png"
+    }
+  ],
+  "postProcessing": [
+    "model-library.png cropped to relevant control panel",
+    "example-effects.png combines three actual renderer captures with labels; neutral/smile/wink, no camera tracking claim"
+  ],
+  "sha256": {
+    "architecture-interactive.png": "2bb4b636c5bd1d77991c89529268380e6c012cc654274fa29a72fef760b737e0",
+    "banner.png": "b0577bf118dc0dc027f3d8b862d3943226260327756d1811b7aca8375e73766a",
+    "control-overview.png": "93f7937f0ac552ff3158be32626046358506a4651de285fff5f1a8cc331140c9",
+    "desktop-edit.png": "a377e163b0ce0324679eed080a5d9390c1d2f04a1231d439e8bcf1e4257f5a52",
+    "desktop-overlay.png": "6b88b100284b04d2d32bdabf00e0e3b8fe4ed8f02492ce516686cc78125a12e5",
+    "example-effects.png": "83d13b96435d455dd2bfe7378bf7264d5461e4ac2dc85a6790f82adbc245480c",
+    "example-neutral.png": "338b99cf269d6f1266a6f308e79bc513fd8ba4b6c7d62578ad005a0ba84cc844",
+    "example-smile.png": "4f0ee70b3a6bfd1fe30e34c1dd607e5d122564e653cab51253a8a36d2386708b",
+    "example-wink.png": "dbf9e3c5991107f0cd89bad951cfe30a8257777f39e4d50d19c028fc5bdd48ce",
+    "expressions.png": "45aa6b8683864bb7b1cbec638a70bfcaf9118a8f96c06dfa93f164db2483ae2c",
+    "model-library.png": "660ed281d2632cae6c9bbff68e47732fa41e7b47095097db7cb31fe755a75d9b",
+    "stage-transparent.png": "0243999ebc39ea377b2f7dbdf64dd9c187506ba35560d72d70b8bd28d8ee4fca"
+  }
+}

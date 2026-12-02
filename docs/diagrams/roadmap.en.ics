@@ -1,0 +1,152 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//VTuber Core//Estimated Roadmap//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:VTuber Core — estimated roadmap
+BEGIN:VEVENT
+UID:vtuber-core-20261203-en-baseline@roadmap.local
+DTSTAMP:20261202T195121Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261204
+SUMMARY:ESTIMATE · Planning baseline
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+DESCRIPTION:Planning estimate\, not completed work or a release commitment.
+  Dependencies: none. Critical path: False.
+END:VEVENT
+BEGIN:VEVENT
+UID:vtuber-core-20261203-en-a1@roadmap.local
+DTSTAMP:20261202T195121Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261206
+SUMMARY:ESTIMATE · Manual rear-camera accuracy matrix
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+DESCRIPTION:Planning estimate\, not completed work or a release commitment.
+  Dependencies: baseline. Critical path: True.
+RELATED-TO;RELTYPE=PARENT:vtuber-core-20261203-en-baseline@roadmap.local
+END:VEVENT
+BEGIN:VEVENT
+UID:vtuber-core-20261203-en-a2@roadmap.local
+DTSTAMP:20261202T195121Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261210
+SUMMARY:ESTIMATE · Long-load and recovery sessions
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+DESCRIPTION:Planning estimate\, not completed work or a release commitment.
+  Dependencies: a1. Critical path: True.
+RELATED-TO;RELTYPE=PARENT:vtuber-core-20261203-en-a1@roadmap.local
+END:VEVENT
+BEGIN:VEVENT
+UID:vtuber-core-20261203-en-a3@roadmap.local
+DTSTAMP:20261202T195121Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:ESTIMATE · Input evidence checkpoint
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+DESCRIPTION:Planning estimate\, not completed work or a release commitment.
+  Dependencies: a2. Critical path: True.
+RELATED-TO;RELTYPE=PARENT:vtuber-core-20261203-en-a2@roadmap.local
+END:VEVENT
+BEGIN:VEVENT
+UID:vtuber-core-20261203-en-b1@roadmap.local
+DTSTAMP:20261202T195121Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261205
+SUMMARY:ESTIMATE · Third-party model compatibility matrix
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+DESCRIPTION:Planning estimate\, not completed work or a release commitment.
+  Dependencies: baseline. Critical path: False.
+RELATED-TO;RELTYPE=PARENT:vtuber-core-20261203-en-baseline@roadmap.local
+END:VEVENT
+BEGIN:VEVENT
+UID:vtuber-core-20261203-en-b2@roadmap.local
+DTSTAMP:20261202T195121Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261209
+SUMMARY:ESTIMATE · Import render and parameter checks
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+DESCRIPTION:Planning estimate\, not completed work or a release commitment.
+  Dependencies: b1. Critical path: False.
+RELATED-TO;RELTYPE=PARENT:vtuber-core-20261203-en-b1@roadmap.local
+END:VEVENT
+BEGIN:VEVENT
+UID:vtuber-core-20261203-en-b3@roadmap.local
+DTSTAMP:20261202T195121Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+SUMMARY:ESTIMATE · Model evidence checkpoint
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+DESCRIPTION:Planning estimate\, not completed work or a release commitment.
+  Dependencies: b2. Critical path: False.
+RELATED-TO;RELTYPE=PARENT:vtuber-core-20261203-en-b2@roadmap.local
+END:VEVENT
+BEGIN:VEVENT
+UID:vtuber-core-20261203-en-c1@roadmap.local
+DTSTAMP:20261202T195121Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261206
+SUMMARY:ESTIMATE · Cross-device and installer matrix
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+DESCRIPTION:Planning estimate\, not completed work or a release commitment.
+  Dependencies: baseline. Critical path: False.
+RELATED-TO;RELTYPE=PARENT:vtuber-core-20261203-en-baseline@roadmap.local
+END:VEVENT
+BEGIN:VEVENT
+UID:vtuber-core-20261203-en-c2@roadmap.local
+DTSTAMP:20261202T195121Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261210
+SUMMARY:ESTIMATE · Installer and setup improvements
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+DESCRIPTION:Planning estimate\, not completed work or a release commitment.
+  Dependencies: c1. Critical path: False.
+RELATED-TO;RELTYPE=PARENT:vtuber-core-20261203-en-c1@roadmap.local
+END:VEVENT
+BEGIN:VEVENT
+UID:vtuber-core-20261203-en-c3@roadmap.local
+DTSTAMP:20261202T195121Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261213
+SUMMARY:ESTIMATE · Release hardening and regression
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+DESCRIPTION:Planning estimate\, not completed work or a release commitment.
+  Dependencies: a3\, b3\, c2. Critical path: True.
+RELATED-TO;RELTYPE=PARENT:vtuber-core-20261203-en-a3@roadmap.local
+RELATED-TO;RELTYPE=PARENT:vtuber-core-20261203-en-b3@roadmap.local
+RELATED-TO;RELTYPE=PARENT:vtuber-core-20261203-en-c2@roadmap.local
+END:VEVENT
+BEGIN:VEVENT
+UID:vtuber-core-20261203-en-buffer@roadmap.local
+DTSTAMP:20261202T195121Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261215
+SUMMARY:ESTIMATE · Contingency and evidence review
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+DESCRIPTION:Planning estimate\, not completed work or a release commitment.
+  Dependencies: c3. Critical path: True.
+RELATED-TO;RELTYPE=PARENT:vtuber-core-20261203-en-c3@roadmap.local
+END:VEVENT
+BEGIN:VEVENT
+UID:vtuber-core-20261203-en-decision@roadmap.local
+DTSTAMP:20261202T195121Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:ESTIMATE · Release readiness decision
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+DESCRIPTION:Planning estimate\, not completed work or a release commitment.
+  Dependencies: buffer. Critical path: True.
+RELATED-TO;RELTYPE=PARENT:vtuber-core-20261203-en-buffer@roadmap.local
+END:VEVENT
+END:VCALENDAR

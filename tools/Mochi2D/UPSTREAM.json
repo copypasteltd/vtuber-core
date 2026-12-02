@@ -1,0 +1,9 @@
+{
+  "upstream": "https://github.com/waifucave/Mochi2D",
+  "version": "0.24.1",
+  "sourceRevision": "4378a87535b0b55101615e05892957b311cc2c5a",
+  "sourceSnapshot": "src, scripts, build configuration and licence notices; upstream development tests/examples/docs are not vendored",
+  "browserBundle": "compatibility-checks/pink-mochi/web/lib/mochi2d.js",
+  "modifications": "Runtime library source unmodified by VTuber Core; browser bundle built by isolated esbuild0.25.5 with fflate0.8.2",
+  "licence": "MIT plus dependency notices"
+}

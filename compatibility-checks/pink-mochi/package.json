@@ -1,0 +1,12 @@
+{
+  "name": "vtuber-core-renderer-build",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build_bundle.mjs"
+  },
+  "dependencies": {
+    "esbuild": "0.25.5",
+    "fflate": "0.8.2"
+  }
+}

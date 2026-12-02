@@ -1,0 +1,820 @@
+{
+  "schema": "drawio-skill/diagram-ir/v1",
+  "metadata": {
+    "title": "Runtime architecture diagram",
+    "language": "en",
+    "scope": "Pink Stage runtime; local processing only; not a complete repository module map",
+    "evidence": "source inspection, 2026-12-03",
+    "native_export": false,
+    "preview_renderer": "same-IR custom SVG / Pillow; not draw.io native export"
+  },
+  "nodes": [
+    {
+      "id": "webcam",
+      "label": "Selected webcam",
+      "kind": "module",
+      "labels": {
+        "en": "Selected webcam",
+        "zh": "所选普通摄像头"
+      },
+      "body": "Manual video permission; audio off",
+      "role": "input",
+      "x": 60,
+      "y": 140,
+      "width": 270,
+      "height": 110,
+      "properties": {
+        "trust_boundary": "browser.device",
+        "scope": "local-only",
+        "implementation": "source-reviewed"
+      },
+      "provenance": {
+        "path": "apps/pink-stage/web/control.mjs",
+        "line": 667,
+        "evidence_id": "E01"
+      }
+    },
+    {
+      "id": "phone",
+      "label": "USB rear-camera preview",
+      "kind": "module",
+      "labels": {
+        "en": "USB rear-camera preview",
+        "zh": "USB 手机后摄预览"
+      },
+      "body": "scrcpy window; explicit start",
+      "role": "input",
+      "x": 60,
+      "y": 380,
+      "width": 270,
+      "height": 110,
+      "properties": {
+        "trust_boundary": "device.usb",
+        "scope": "local-only",
+        "implementation": "source-reviewed"
+      },
+      "provenance": {
+        "path": "apps/pink-stage/phone-window-frames.py",
+        "line": 75,
+        "evidence_id": "E02"
+      }
+    },
+    {
+      "id": "phone-bridge",
+      "label": "Phone frame bridge",
+      "kind": "module",
+      "labels": {
+        "en": "Phone frame bridge",
+        "zh": "手机帧桥接"
+      },
+      "body": "Python window capture + Node cache",
+      "role": "host",
+      "x": 410,
+      "y": 380,
+      "width": 270,
+      "height": 110,
+      "properties": {
+        "trust_boundary": "host.helper",
+        "scope": "local-only",
+        "implementation": "source-reviewed"
+      },
+      "provenance": {
+        "path": "apps/pink-stage/phone-input.mjs",
+        "line": 89,
+        "evidence_id": "E03"
+      }
+    },
+    {
+      "id": "control",
+      "label": "Control renderer",
+      "kind": "module",
+      "labels": {
+        "en": "Control renderer",
+        "zh": "控制页 renderer"
+      },
+      "body": "Raw preview + manual input lifecycle",
+      "role": "browser",
+      "x": 410,
+      "y": 140,
+      "width": 270,
+      "height": 110,
+      "properties": {
+        "trust_boundary": "browser.control",
+        "scope": "local-only",
+        "implementation": "source-reviewed"
+      },
+      "provenance": {
+        "path": "apps/pink-stage/web/control.mjs",
+        "line": 448,
+        "evidence_id": "E04"
+      }
+    },
+    {
+      "id": "worker",
+      "label": "Face inference Worker",
+      "kind": "module",
+      "labels": {
+        "en": "Face inference Worker",
+        "zh": "人脸识别 Worker"
+      },
+      "body": "Local MediaPipe CPU / VIDEO",
+      "role": "worker",
+      "x": 760,
+      "y": 140,
+      "width": 270,
+      "height": 110,
+      "properties": {
+        "trust_boundary": "browser.worker",
+        "scope": "local-only",
+        "implementation": "source-reviewed"
+      },
+      "provenance": {
+        "path": "apps/pink-stage/web/face-worker.mjs",
+        "line": 7,
+        "evidence_id": "E05"
+      }
+    },
+    {
+      "id": "mapping",
+      "label": "Face parameter mapping",
+      "kind": "module",
+      "labels": {
+        "en": "Face parameter mapping",
+        "zh": "面部参数映射"
+      },
+      "body": "Neutral calibration; head proxies",
+      "role": "browser",
+      "x": 1110,
+      "y": 140,
+      "width": 270,
+      "height": 110,
+      "properties": {
+        "trust_boundary": "browser.control",
+        "scope": "local-only",
+        "implementation": "source-reviewed"
+      },
+      "provenance": {
+        "path": "apps/pink-stage/web/control.mjs",
+        "line": 384,
+        "evidence_id": "E06"
+      }
+    },
+    {
+      "id": "api",
+      "label": "Loopback owner/session API",
+      "kind": "module",
+      "labels": {
+        "en": "Loopback owner/session API",
+        "zh": "本机 owner/session API"
+      },
+      "body": "Capability + owner + sequence",
+      "role": "host",
+      "x": 1110,
+      "y": 380,
+      "width": 270,
+      "height": 110,
+      "properties": {
+        "trust_boundary": "host.loopback",
+        "scope": "local-only",
+        "implementation": "source-reviewed"
+      },
+      "provenance": {
+        "path": "apps/pink-stage/server.mjs",
+        "line": 428,
+        "evidence_id": "E07"
+      }
+    },
+    {
+      "id": "relay",
+      "label": "Shared state + SSE",
+      "kind": "module",
+      "labels": {
+        "en": "Shared state + SSE",
+        "zh": "共享状态 + SSE"
+      },
+      "body": "Parameters / commands / layout only",
+      "role": "host",
+      "x": 1110,
+      "y": 660,
+      "width": 270,
+      "height": 110,
+      "properties": {
+        "trust_boundary": "host.loopback",
+        "scope": "local-only",
+        "implementation": "source-reviewed"
+      },
+      "provenance": {
+        "path": "apps/pink-stage/server.mjs",
+        "line": 124,
+        "evidence_id": "E08"
+      }
+    },
+    {
+      "id": "stage",
+      "label": "Stage renderer",
+      "kind": "module",
+      "labels": {
+        "en": "Stage renderer",
+        "zh": "舞台 renderer"
+      },
+      "body": "MochiView; load model; clamp + smooth",
+      "role": "browser",
+      "x": 760,
+      "y": 660,
+      "width": 270,
+      "height": 110,
+      "properties": {
+        "trust_boundary": "browser.stage",
+        "scope": "local-only",
+        "implementation": "source-reviewed"
+      },
+      "provenance": {
+        "path": "apps/pink-stage/web/stage.mjs",
+        "line": 276,
+        "evidence_id": "E09"
+      }
+    },
+    {
+      "id": "outputs",
+      "label": "Desktop / OBS outputs",
+      "kind": "module",
+      "labels": {
+        "en": "Desktop / OBS outputs",
+        "zh": "桌面 / OBS 输出"
+      },
+      "body": "Transparent Electron / browser source",
+      "role": "input",
+      "x": 410,
+      "y": 660,
+      "width": 270,
+      "height": 110,
+      "properties": {
+        "trust_boundary": "host.output",
+        "scope": "local-only",
+        "implementation": "source-reviewed"
+      },
+      "provenance": {
+        "path": "apps/pink-stage/desktop/main.cjs",
+        "line": 1208,
+        "evidence_id": "E10"
+      }
+    },
+    {
+      "id": "library",
+      "label": "Model library + archive helper",
+      "kind": "module",
+      "labels": {
+        "en": "Model library + archive helper",
+        "zh": "模型库 + 归档 helper"
+      },
+      "body": "model-library.mjs + model-package.py",
+      "role": "host",
+      "x": 760,
+      "y": 960,
+      "width": 270,
+      "height": 110,
+      "properties": {
+        "trust_boundary": "host.loopback",
+        "scope": "local-only",
+        "implementation": "source-reviewed"
+      },
+      "provenance": {
+        "path": "apps/pink-stage/model-library.mjs",
+        "line": 97,
+        "evidence_id": "E11"
+      }
+    },
+    {
+      "id": "persistence",
+      "label": "Local persistence",
+      "kind": "module",
+      "labels": {
+        "en": "Local persistence",
+        "zh": "本地持久化"
+      },
+      "body": "Layout / tuning / profiles / model files",
+      "role": "storage",
+      "x": 1110,
+      "y": 960,
+      "width": 270,
+      "height": 110,
+      "properties": {
+        "trust_boundary": "host.files",
+        "scope": "local-only",
+        "implementation": "source-reviewed"
+      },
+      "provenance": {
+        "path": "apps/pink-stage/server.mjs",
+        "line": 33,
+        "evidence_id": "E12"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "camera-video",
+      "source": "webcam",
+      "target": "control",
+      "label": "Video track",
+      "kind": "dataflow",
+      "properties": {
+        "protocol": "MediaStream"
+      },
+      "provenance": {
+        "path": "apps/pink-stage/web/control.mjs",
+        "line": 701
+      },
+      "points": [
+        [
+          330,
+          195
+        ],
+        [
+          410,
+          195
+        ]
+      ],
+      "label_anchor": [
+        370,
+        177
+      ]
+    },
+    {
+      "id": "phone-window",
+      "source": "phone",
+      "target": "phone-bridge",
+      "label": "Window pixels",
+      "kind": "dataflow",
+      "properties": {
+        "protocol": "Windows ImageGrab + stdio JPEG"
+      },
+      "provenance": {
+        "path": "apps/pink-stage/phone-window-frames.py",
+        "line": 147
+      },
+      "points": [
+        [
+          330,
+          435
+        ],
+        [
+          410,
+          435
+        ]
+      ],
+      "label_anchor": [
+        370,
+        416
+      ]
+    },
+    {
+      "id": "phone-http",
+      "source": "phone-bridge",
+      "target": "control",
+      "label": "GET JPEG /api/phone/frame",
+      "kind": "dataflow",
+      "properties": {
+        "protocol": "HTTP image/jpeg"
+      },
+      "provenance": {
+        "path": "apps/pink-stage/web/control.mjs",
+        "line": 461
+      },
+      "points": [
+        [
+          545,
+          380
+        ],
+        [
+          545,
+          315
+        ],
+        [
+          450,
+          315
+        ],
+        [
+          450,
+          250
+        ]
+      ],
+      "label_anchor": [
+        640,
+        300
+      ]
+    },
+    {
+      "id": "bitmap",
+      "source": "control",
+      "target": "worker",
+      "label": "Bitmap",
+      "kind": "dataflow",
+      "properties": {
+        "protocol": "postMessage transferable"
+      },
+      "provenance": {
+        "path": "apps/pink-stage/web/control.mjs",
+        "line": 548
+      },
+      "points": [
+        [
+          680,
+          185
+        ],
+        [
+          760,
+          185
+        ]
+      ],
+      "label_anchor": [
+        720,
+        165
+      ]
+    },
+    {
+      "id": "landmarks",
+      "source": "worker",
+      "target": "mapping",
+      "label": "Landmarks",
+      "kind": "dataflow",
+      "properties": {
+        "protocol": "postMessage result"
+      },
+      "provenance": {
+        "path": "apps/pink-stage/web/face-worker.mjs",
+        "line": 38
+      },
+      "points": [
+        [
+          1030,
+          195
+        ],
+        [
+          1110,
+          195
+        ]
+      ],
+      "label_anchor": [
+        1070,
+        175
+      ]
+    },
+    {
+      "id": "tracking-json",
+      "source": "mapping",
+      "target": "api",
+      "label": "POST mapped parameters",
+      "kind": "dataflow",
+      "properties": {
+        "protocol": "HTTP JSON /api/tracking"
+      },
+      "provenance": {
+        "path": "apps/pink-stage/web/control.mjs",
+        "line": 220
+      },
+      "points": [
+        [
+          1245,
+          250
+        ],
+        [
+          1245,
+          380
+        ]
+      ],
+      "label_anchor": [
+        1350,
+        315
+      ]
+    },
+    {
+      "id": "lifecycle",
+      "source": "control",
+      "target": "api",
+      "label": "Start / renew / commands",
+      "kind": "dataflow",
+      "properties": {
+        "protocol": "HTTP JSON owner/session"
+      },
+      "provenance": {
+        "path": "apps/pink-stage/web/control.mjs",
+        "line": 205
+      },
+      "points": [
+        [
+          680,
+          225
+        ],
+        [
+          720,
+          225
+        ],
+        [
+          720,
+          575
+        ],
+        [
+          1155,
+          575
+        ],
+        [
+          1155,
+          490
+        ]
+      ],
+      "label_anchor": [
+        910,
+        555
+      ]
+    },
+    {
+      "id": "manage-phone",
+      "source": "api",
+      "target": "phone-bridge",
+      "label": "Start / stop owned helper",
+      "kind": "dataflow",
+      "properties": {
+        "protocol": "Local call + child stdio"
+      },
+      "provenance": {
+        "path": "apps/pink-stage/server.mjs",
+        "line": 445
+      },
+      "points": [
+        [
+          1110,
+          435
+        ],
+        [
+          680,
+          435
+        ]
+      ],
+      "label_anchor": [
+        895,
+        415
+      ]
+    },
+    {
+      "id": "accept-state",
+      "source": "api",
+      "target": "relay",
+      "label": "Sanitize + accept",
+      "kind": "dataflow",
+      "properties": {
+        "protocol": "In-process state mutation"
+      },
+      "provenance": {
+        "path": "apps/pink-stage/server.mjs",
+        "line": 487
+      },
+      "points": [
+        [
+          1245,
+          490
+        ],
+        [
+          1245,
+          660
+        ]
+      ],
+      "label_anchor": [
+        1340,
+        580
+      ]
+    },
+    {
+      "id": "sse-control",
+      "source": "relay",
+      "target": "control",
+      "label": "SSE state",
+      "kind": "dataflow",
+      "properties": {
+        "protocol": "HTTP text/event-stream"
+      },
+      "provenance": {
+        "path": "apps/pink-stage/web/control.mjs",
+        "line": 910
+      },
+      "points": [
+        [
+          1110,
+          685
+        ],
+        [
+          1060,
+          685
+        ],
+        [
+          1060,
+          620
+        ],
+        [
+          360,
+          620
+        ],
+        [
+          360,
+          225
+        ],
+        [
+          410,
+          225
+        ]
+      ],
+      "label_anchor": [
+        515,
+        601
+      ]
+    },
+    {
+      "id": "sse-stage",
+      "source": "relay",
+      "target": "stage",
+      "label": "SSE state",
+      "kind": "dataflow",
+      "properties": {
+        "protocol": "HTTP text/event-stream"
+      },
+      "provenance": {
+        "path": "apps/pink-stage/web/stage.mjs",
+        "line": 405
+      },
+      "points": [
+        [
+          1110,
+          745
+        ],
+        [
+          1030,
+          745
+        ]
+      ],
+      "label_anchor": [
+        1070,
+        775
+      ]
+    },
+    {
+      "id": "stage-display",
+      "source": "stage",
+      "target": "outputs",
+      "label": "Surface",
+      "kind": "dataflow",
+      "properties": {
+        "protocol": "Electron loadURL / OBS browser source"
+      },
+      "provenance": {
+        "path": "apps/pink-stage/desktop/main.cjs",
+        "line": 1306
+      },
+      "points": [
+        [
+          760,
+          715
+        ],
+        [
+          680,
+          715
+        ]
+      ],
+      "label_anchor": [
+        720,
+        695
+      ]
+    },
+    {
+      "id": "models-api",
+      "source": "api",
+      "target": "library",
+      "label": "Model routes",
+      "kind": "dataflow",
+      "properties": {
+        "protocol": "Local library call"
+      },
+      "provenance": {
+        "path": "apps/pink-stage/server.mjs",
+        "line": 215
+      },
+      "points": [
+        [
+          1380,
+          465
+        ],
+        [
+          1410,
+          465
+        ],
+        [
+          1410,
+          900
+        ],
+        [
+          1000,
+          900
+        ],
+        [
+          1000,
+          960
+        ]
+      ],
+      "label_anchor": [
+        1210,
+        925
+      ]
+    },
+    {
+      "id": "model-assets",
+      "source": "library",
+      "target": "stage",
+      "label": "HTTP model assets",
+      "kind": "dataflow",
+      "properties": {
+        "protocol": "HTTP model entry/assets"
+      },
+      "provenance": {
+        "path": "apps/pink-stage/web/stage.mjs",
+        "line": 374
+      },
+      "points": [
+        [
+          945,
+          960
+        ],
+        [
+          945,
+          770
+        ]
+      ],
+      "label_anchor": [
+        980,
+        847
+      ]
+    },
+    {
+      "id": "model-store",
+      "source": "library",
+      "target": "persistence",
+      "label": "Files",
+      "kind": "dataflow",
+      "properties": {
+        "protocol": "Filesystem atomic rename"
+      },
+      "provenance": {
+        "path": "apps/pink-stage/model-library.mjs",
+        "line": 390
+      },
+      "points": [
+        [
+          1030,
+          1015
+        ],
+        [
+          1110,
+          1015
+        ]
+      ],
+      "label_anchor": [
+        1070,
+        1044
+      ]
+    },
+    {
+      "id": "settings-store",
+      "source": "api",
+      "target": "persistence",
+      "label": "Settings / profiles",
+      "kind": "dataflow",
+      "properties": {
+        "protocol": "Filesystem atomic rename"
+      },
+      "provenance": {
+        "path": "apps/pink-stage/server.mjs",
+        "line": 373
+      },
+      "points": [
+        [
+          1380,
+          405
+        ],
+        [
+          1460,
+          405
+        ],
+        [
+          1460,
+          1015
+        ],
+        [
+          1380,
+          1015
+        ]
+      ],
+      "label_anchor": [
+        1435,
+        860
+      ]
+    }
+  ],
+  "views": []
+}
