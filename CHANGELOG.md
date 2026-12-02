@@ -4,6 +4,28 @@ All notable changes are documented here. Entries follow Keep a Changelog and sem
 
 ## [Unreleased]
 
+### Planned / 计划
+
+- Physical rear-camera accuracy and long-duration game/OBS profiling. / 真人后摄准确性与长时间游戏、OBS负载验证。
+- Broader third-party model compatibility and setup usability. / 扩展第三方模型兼容与安装体验。
+
+## [0.2.0] - 2026-12-03
+
+### Refined / 改进
+
+- Styled native scrollbars with a slim rounded thumb, transparent track, hover/pressed states, keyboard scrolling and forced-colors fallback. / 原生滚动条使用细圆角滑块、透明轨道、悬停与按下状态，保留键盘和高对比模式。
+
+### Performance / 性能
+
+- Skip idle/hidden/off-task diagnostic display work while retaining independent watchdog and session heartbeat. Cache timing statistics until their samples change; skip repeated equivalent preview/layout/poster writes. / 跳过空闲、隐藏及非诊断页显示工作，保留独立看门狗与续期；统计按样本变化缓存，等价状态不重复写入。
+- Deterministic counters:100 warmed idle ticks add0 snapshots/sorts/diagnostic writes;100 unchanged summary reads add0 sorts;100 equivalent shell updates add0 preview/layout/poster writes. / 定量回归证明消除重复工作，不当作所有机器CPU降幅保证。
+
+### Distribution / 分发
+
+- Self-contained Windows x64 portable package with fixed Electron, embedded Python/Pillow, MediaPipe resources and licensed demonstration model; local state lives under LocalAppData by default. / 固定运行时的Windows x64免安装包，默认LocalAppData保存本机状态。
+- Early single-instance lock, random loopback port, owned-service graceful/crash cleanup, resource manifest and SHA256SUMS. / 单实例锁、随机回环端口、服务退出清理、资源清单与SHA256校验和。
+- Formal tag-triggered Windows build, package smoke and draft-first verified GitHub Release upload workflow. Binary is unsigned. / 标签触发Windows构建和验收，先验证附件再公开正式Release；程序未代码签名。
+
 ### Added / 新增
 
 - Redesigned frameless rounded Studio with native title-bar controls, five task pages, local help and output placement map. / 重构无边框圆角Studio、自绘原生窗口控制、五任务页、本机帮助与输出位置示意。
@@ -13,11 +35,6 @@ All notable changes are documented here. Entries follow Keep a Changelog and sem
 
 - Source-pinned interactive architecture, bilingual diagrams and documentation screenshot gallery. / 绑定源码版本的交互架构、中英图表与真实截图集。
 - Portable setup verification, independent118JS/18Python checks, renderer rebuild entry and public-file/link audit. / 可移植安装验证、独立118JS与18Python检查、渲染器重建与公开文件链接审计。
-
-### Planned / 计划
-
-- Physical rear-camera accuracy and long-duration game/OBS profiling. / 真人后摄准确性与长时间游戏、OBS负载验证。
-- Broader third-party model compatibility and setup usability. / 扩展第三方模型兼容与安装体验。
 
 ## [0.1.0] - 2026-12-03
 
@@ -40,5 +57,6 @@ All notable changes are documented here. Entries follow Keep a Changelog and sem
 - Historical local integration baseline:118 JavaScript checks,13 package checks;12 actual resource/animation checks,6 native model roundtrip checks. The public repository records its own clean-checkout test results separately. / 历史本机基线：118项JS、13项模型包、12项实际资源动画检查、6项模型往返检查；公开仓库另记干净检出测试结果。
 - Camera/game/OBS performance limits are explicit; no claim of full official Cubism Core equivalence. / 明确相机、游戏与OBS验收边界，不宣称官方Cubism Core完整等价。
 
-[Unreleased]: https://github.com/copypasteltd/vtuber-core/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/copypasteltd/vtuber-core/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/copypasteltd/vtuber-core/releases/tag/v0.2.0
 [0.1.0]: https://github.com/copypasteltd/vtuber-core/tree/v0.1.0

@@ -13,6 +13,7 @@
 .archify/
 output/
 exports/
+/dist/
 tools/electron-*/
 tools/scrcpy-*/
 *.log

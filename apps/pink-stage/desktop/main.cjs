@@ -2288,7 +2288,7 @@ app.on("will-quit", () => {
 app.on("window-all-closed", () => app.quit());
 
 startupTrace("before-single-instance-lock");
-if (origin && app.requestSingleInstanceLock()) {
+if (origin && (process[Symbol.for("vtuber-core.portable.single-instance-lock")] || app.requestSingleInstanceLock())) {
   startupTrace("single-instance-ready");
   if (process.argv.includes("--pink-stage-quit")) {
     app.exit(0);

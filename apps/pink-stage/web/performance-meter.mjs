@@ -5,6 +5,7 @@ export class PerformanceMeter {
     this.stop();
   }
   reset() {
+    this.statsCache = new WeakMap();
     this.startedAt = this.now();
     this.frames = [];
     this.results = [];
@@ -44,6 +45,7 @@ export class PerformanceMeter {
   }
   sample(values, n) {
     if (typeof n !== "number" || !Number.isFinite(n) || n < 0) return;
+    this.statsCache.delete(values);
     values.push(Math.min(60000, n));
     if (values.length > 120) values.shift();
   }
@@ -62,8 +64,10 @@ export class PerformanceMeter {
   }
   stats(values) {
     if (!values.length) return null;
+    const cached = this.statsCache.get(values);
+    if (cached) return cached;
     const sorted = [...values].sort((a, b) => a - b);
-    return {
+    const stats = {
       average:
         Math.round(
           (values.reduce((sum, n) => sum + n, 0) / values.length) * 10,
@@ -76,6 +80,8 @@ export class PerformanceMeter {
         ) / 10,
       samples: values.length,
     };
+    this.statsCache.set(values, stats);
+    return stats;
   }
   snapshot() {
     const now = this.now();

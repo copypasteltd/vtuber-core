@@ -16,7 +16,9 @@ export function mountStudioShell({
     disposed = false,
     windowBusy = false,
     lastModelId = null,
-    lastLayoutMap = "";
+    lastLayoutMap = null,
+    lastPreviewLoaded,
+    lastPreviewLoading;
   function listen(target, event, fn) {
     target?.addEventListener?.(event, fn);
     subscriptions.push(() => target?.removeEventListener?.(event, fn));
@@ -78,14 +80,18 @@ export function mountStudioShell({
       container = frame?.closest?.(".preview-frame");
     if (!container) return;
     const loaded = Boolean(lazyPreview?.loaded());
-    container.classList.toggle("is-live", loaded);
-    container.classList.toggle(
-      "is-loading",
-      loaded && !$("#preview-loading")?.hidden,
-    );
+    const loading = loaded && !$("#preview-loading")?.hidden;
+    if (loaded !== lastPreviewLoaded) {
+      lastPreviewLoaded = loaded;
+      container.classList.toggle("is-live", loaded);
+    }
+    if (loading !== lastPreviewLoading) {
+      lastPreviewLoading = loading;
+      container.classList.toggle("is-loading", loading);
+    }
     const poster = $("#stage-poster");
-    if (poster)
-      poster.hidden = lastModelId !== null && lastModelId !== "pink-sakura";
+    const posterHidden = lastModelId !== null && lastModelId !== "pink-sakura";
+    if (poster && poster.hidden !== posterHidden) poster.hidden = posterHidden;
   }
   listen($("#preview-toggle"), "change", syncPreview);
   listen($("#preview"), "load", syncPreview);
@@ -161,9 +167,11 @@ export function mountStudioShell({
       const layout = state?.layout,
         map = $("#layout-map-actor");
       if (layout && map) {
-        const identity = JSON.stringify(layout);
-        if (identity !== lastLayoutMap) {
-          lastLayoutMap = identity;
+        if (!lastLayoutMap ||
+            ["x", "y", "scale", "crop", "locked"].some(
+              (key) => layout[key] !== lastLayoutMap[key])) {
+          lastLayoutMap = { x: layout.x, y: layout.y, scale: layout.scale,
+            crop: layout.crop, locked: layout.locked };
           map.style.left = layout.x + "%";
           map.style.top = layout.y + "%";
           map.style.width = Math.min(32, 14 * layout.scale) + "%";

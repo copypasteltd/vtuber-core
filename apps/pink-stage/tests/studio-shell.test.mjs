@@ -142,3 +142,27 @@ test("builtin character still is hidden for imported roles and never triggers in
   assert.match(f.nodes.get("#session-summary").textContent, /面捕已连接/);
   f.shell.dispose();
 });
+
+test("100 identical SSE states do not toggle preview classes, write layout, or serialize layout", () => {
+  const f = fixture();
+  let toggles = 0, styleWrites = 0, posterWrites = 0;
+  const actor = { style: new Proxy({}, { set(target, key, value) { styleWrites++; target[key] = value; return true; } }), dataset: {} };
+  f.nodes.set("#layout-map-actor", actor);
+  const toggle = f.container.classList.toggle;
+  f.container.classList.toggle = (...args) => { toggles++; return toggle(...args); };
+  const poster = f.nodes.get("#stage-poster");
+  let hidden = poster.hidden;
+  Object.defineProperty(poster, "hidden", { get: () => hidden, set(value) { posterWrites++; hidden = value; } });
+  const state = () => ({ model: { id: "custom-role" }, tracking: {status:"tracking"},
+    layout: {x:50,y:50,scale:1,crop:"full",locked:false,
+      toJSON() { throw new Error("layout serialization must not be needed"); } } });
+  f.shell.updateState(state());
+  assert.equal(styleWrites, 4); assert.equal(posterWrites, 1);
+  toggles = 0; styleWrites = 0; posterWrites = 0;
+  for (let i = 0; i < 100; i++) f.shell.updateState(state());
+  assert.equal(toggles, 0); assert.equal(styleWrites, 0); assert.equal(posterWrites, 0);
+  const changed = state(); changed.layout.x = 30; f.shell.updateState(changed);
+  assert.equal(actor.style.left, "30%");
+  f.preview.setEnabled(true); f.shell.syncPreview();
+  assert.equal(f.container.classes.has("is-live"), true);
+});

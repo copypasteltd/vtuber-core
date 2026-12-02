@@ -1,0 +1,77 @@
+{
+  "version": "0.2.0",
+  "date": "2026-12-03",
+  "scope": "Scrollbar refinement, bounded diagnostics work and Windows portable distribution",
+  "scrollbar": {
+    "actualNativeChecks": 13,
+    "failed": 0,
+    "cameraOpened": false,
+    "evidence": "../assets/ui-scrollbar.png",
+    "width": "10px",
+    "thumbRadius": "999px",
+    "track": "transparent",
+    "keyboardPageDownPassed": true,
+    "viewports": [
+      "1280x860",
+      "1024x768",
+      "900x640"
+    ]
+  },
+  "performance": {
+    "method": "Deterministic mock operation counters; independent of CPU sampling",
+    "warmedIdle100Ticks": {
+      "extraSnapshots": 0,
+      "extraSorts": 0,
+      "repeatedDiagnosticWrites": 0
+    },
+    "unchanged100SummaryReads": {
+      "extraSortsAfterFirstSummary": 0
+    },
+    "equivalent100ShellStates": {
+      "extraPreviewClassWrites": 0,
+      "extraLayoutStyleWrites": 0,
+      "extraPosterWrites": 0
+    },
+    "safety": [
+      "15s no-frame watchdog remains active when hidden/off-route",
+      "12s busy inference watchdog remains active when hidden/off-route",
+      "Session heartbeat continues on the owning input session",
+      "No change to inference FPS or image quality"
+    ],
+    "limits": "No universal CPU/memory reduction ratio is claimed for this incremental pass; physical-camera inference and OBS encoding were not benchmarked."
+  },
+  "regression": {
+    "javascript": "Final full isolated suite passed; exact count is recorded by the release workflow",
+    "python": 18
+  },
+  "portable": {
+    "format": "Windows x64 self-contained ZIP",
+    "bundled": [
+      "Electron45.6.0",
+      "Python3.12.10",
+      "Pillow12.3.0",
+      "MediaPipe1.2.3",
+      "verified face task",
+      "CC BY4.0 Pink Sakura"
+    ],
+    "noExternalNodeOrPython": true,
+    "unsigned": true,
+    "defaultState": "%LOCALAPPDATA%/VTuberCore",
+    "nativeLifecycle": "Local preflight native checks passed; final ZIP is independently verified by the tag release workflow before publication",
+    "optionalExternalTools": [
+      "ADB",
+      "scrcpy"
+    ]
+  },
+  "publishing": {
+    "workflow": "../../.github/workflows/release.yml",
+    "mode": "tag-triggered Windows build, resource hashes, actual native package smoke, draft assets then publish",
+    "notes": "../releases/v0.2.0.md"
+  },
+  "notValidated": [
+    "Real-person camera accuracy or inference resource usage",
+    "OBS encoding and public streaming",
+    "Exclusive-fullscreen game or long-duration thermal behavior",
+    "Code signing and SmartScreen publisher reputation"
+  ]
+}

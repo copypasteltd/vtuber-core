@@ -42,3 +42,23 @@ test("performance meter bounds retained samples ignores invalid values and clear
   assert.equal(p.snapshot().results, 0);
   assert.equal(p.snapshot().computeMs, null);
 });
+
+test("100 unchanged snapshots reuse three sorted sample summaries, invalidating only new samples", (t) => {
+  let now = 0, sorts = 0;
+  const meter = new PerformanceMeter(() => now);
+  meter.frame(); meter.result({computeMs:8, roundTripMs:12, faces:1}); meter.relayed(2);
+  const sort = Array.prototype.sort;
+  Array.prototype.sort = function (...args) { sorts++; return sort.apply(this, args); };
+  t.after(() => { Array.prototype.sort = sort; });
+  const first = meter.snapshot();
+  assert.equal(sorts, 3);
+  for (let i = 0; i < 100; i++) { now += 500; meter.snapshot(); }
+  assert.equal(sorts, 3);
+  assert.equal(meter.snapshot().inputFps, 0);
+  assert.strictEqual(meter.snapshot().computeMs, first.computeMs);
+  meter.relayed(4); assert.equal(meter.snapshot().relayMs.average, 3);
+  assert.equal(sorts, 4);
+  meter.result({computeMs:10, roundTripMs:14, faces:1});
+  assert.equal(meter.snapshot().computeMs.average, 9); assert.equal(sorts, 6);
+  meter.reset(); assert.equal(meter.snapshot().computeMs, null);
+});

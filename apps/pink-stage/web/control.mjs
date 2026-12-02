@@ -71,6 +71,9 @@ let inputPending = false,
   lastBitmapSequence = 0,
   inputStartedAt = 0,
   lastDiagnosticsAt = -Infinity,
+  diagnosticsDirty = true,
+  diagnosticsView = "studio",
+  lastPerformanceVisual = "",
   lastPhoneFrame = 0;
 const diagnostics = new InputDiagnostics();
 const controlIdentity =
@@ -115,8 +118,12 @@ function readableInputError(text) {
 }
 
 function inline(text, error = false) {
-  $("#camera-inline-status").textContent = text;
-  $("#camera-inline-status").classList.toggle("error", error);
+  const status = $("#camera-inline-status");
+  if (status.textContent !== text) status.textContent = text;
+  if (status.dataset.error !== String(error)) {
+    status.dataset.error = String(error);
+    status.classList.toggle("error", error);
+  }
 }
 function resetInputDiagnostics(mode, source) {
   diagnostics.begin(mode, source);
@@ -132,64 +139,69 @@ function resetInputDiagnostics(mode, source) {
   lastDetectAt = -Infinity;
   trackingSequence = 0;
   trackingBusy = false;
-  renderDiagnostics();
+  renderDiagnostics(true);
 }
-function renderDiagnostics(force = false) {
-  const now = performance.now();
-  if (!force && now - lastDiagnosticsAt < 400) return;
-  lastDiagnosticsAt = now;
-  studio?.performance(performanceMeter.snapshot());
-  const d = diagnostics.snapshot();
-  $("#diag-source").textContent = d.source;
-  $("#diag-input").textContent = d.frames
-    ? d.width +
-      " × " +
-      d.height +
-      " · " +
-      d.frames +
-      " 帧 · " +
-      (d.phase === "stopped" || d.phase === "error"
-        ? "已停止"
-        : d.frameAge > 1500
-          ? "画面已停滞"
-          : Math.round(d.frameAge) + " ms前收到")
-    : "尚未收到帧";
-  $("#diag-engine").textContent = d.engine;
-  $("#diag-faces").textContent =
-    d.faces === null
-      ? "等待识别结果"
-      : d.faces
-        ? "检测到 " + d.faces + " 张脸 · " + d.results + " 次识别"
-        : "未检测到脸 · " + d.results + " 次识别";
-  $("#diag-relay").textContent =
-    d.relayAge === null
-      ? "尚未发送"
-      : d.relayAge > 1500
-        ? "最后成功发送 " + Math.round(d.relayAge / 1000) + " 秒前"
-        : "参数已发送至人物舞台";
-  if (cameraActive && !d.frames && performance.now() - inputStartedAt > 8000)
-    inline(
-      "输入已打开，但8秒内没有收到画面。请检查所选设备或手机预览；15秒仍无画面将自动停止。",
-      true,
-    );
-  if (cameraActive && !d.frames && performance.now() - inputStartedAt > 15000) {
-    stopCamera(
-      "输入已打开但15秒内没有收到任何画面，请确认正确的视频输入。",
-      true,
-    );
+// Safety checks are independent of diagnostics visibility and render throttling.
+function checkInputWatchdog(now) {
+  if (!cameraActive) return;
+  if (!diagnostics.frames && now - inputStartedAt > 15000) {
+    stopCamera("输入已打开但15秒内没有收到任何画面，请确认正确的视频输入。", true);
     return;
   }
-  if (cameraActive && d.frames && d.frameAge > 2000)
-    inline(
-      "视频设备已打开，但最近没有新画面。请检查原始输入是否黑屏、冻结，或手机预览是否最小化。",
-      true,
-    );
-  if (cameraActive && detectBusy && performance.now() - busySince > 12000)
-    failEngine(
-      new Error("识别超过12秒未返回。已停止输入，请检查本地引擎后重试。"),
-    );
+  if (detectBusy && now - busySince > 12000) {
+    failEngine(new Error("识别超过12秒未返回。已停止输入，请检查本地引擎后重试。"));
+    return;
+  }
+  if (!diagnostics.frames && now - inputStartedAt > 8000)
+    inline("输入已打开，但8秒内没有收到画面。请检查所选设备或手机预览；15秒仍无画面将自动停止。", true);
+  if (diagnostics.frames && now - diagnostics.lastFrameAt > 2000)
+    inline("视频设备已打开，但最近没有新画面。请检查原始输入是否黑屏、冻结，或手机预览是否最小化。", true);
 }
-const diagnosticsTimer = setInterval(() => renderDiagnostics(), 500);
+function renderDiagnostics(force = false, changed = true) {
+  const now = performance.now();
+  checkInputWatchdog(now);
+  if (changed) diagnosticsDirty = true;
+  if (!force) {
+    if (document.visibilityState === "hidden") return;
+    if (diagnosticsView !== "input" && diagnosticsView !== "settings") return;
+    if (!diagnosticsDirty && !cameraActive && !starting) return;
+    if (now - lastDiagnosticsAt < 400) return;
+  }
+  lastDiagnosticsAt = now;
+  diagnosticsDirty = false;
+  if (force || diagnosticsView === "settings") {
+    const snapshot = performanceMeter.snapshot();
+    const visual = JSON.stringify(snapshot);
+    if (visual !== lastPerformanceVisual) {
+      lastPerformanceVisual = visual;
+      studio?.performance(snapshot);
+    }
+  }
+  if (!force && diagnosticsView !== "input") return;
+  const d = diagnostics.snapshot();
+  const show = (selector, text) => {
+    const target = $(selector);
+    if (target.textContent !== text) target.textContent = text;
+  };
+  show("#diag-source", d.source);
+  show("#diag-input", d.frames
+    ? d.width + " × " + d.height + " · " + d.frames + " 帧 · " +
+      (d.phase === "stopped" || d.phase === "error" ? "已停止"
+        : d.frameAge > 1500 ? "画面已停滞" : Math.round(d.frameAge) + " ms前收到")
+    : "尚未收到帧");
+  show("#diag-engine", d.engine);
+  show("#diag-faces", d.faces === null ? "等待识别结果"
+    : d.faces ? "检测到 " + d.faces + " 张脸 · " + d.results + " 次识别"
+    : "未检测到脸 · " + d.results + " 次识别");
+  show("#diag-relay", d.relayAge === null ? "尚未发送"
+    : d.relayAge > 1500 ? "最后成功发送 " + Math.round(d.relayAge / 1000) + " 秒前"
+    : "参数已发送至人物舞台");
+}
+const diagnosticsTimer = setInterval(() => renderDiagnostics(false, false), 500);
+const onDiagnosticsVisibility = () => {
+  if (document.visibilityState !== "hidden") renderDiagnostics(true);
+};
+document.addEventListener?.("visibilitychange", onDiagnosticsVisibility);
 function message(text, error = false) {
   $("#message").textContent = text;
   $(".feedback").classList.toggle("error", error);
@@ -325,21 +337,22 @@ function failEngine(error) {
   if ((cameraActive || starting) && recognitionEnabled)
     stopCamera("识别失败，已释放输入：" + error.message, true);
   else inline("本地识别引擎失败：" + error.message, true);
+  renderDiagnostics(true);
 }
 function ensureEngine() {
   if (workerReady) {
     diagnostics.engine = "就绪 · 本机Worker";
-    renderDiagnostics();
+    renderDiagnostics(true);
     return Promise.resolve();
   }
   if (readyPromise) {
     diagnostics.engine = "本地模型 / WASM 载入中";
-    renderDiagnostics();
+    renderDiagnostics(true);
     return readyPromise;
   }
   engineFailure = null;
   diagnostics.engine = "本地模型 / WASM 载入中";
-  renderDiagnostics();
+  renderDiagnostics(true);
   $("#engine-state").textContent = "正在本机载入模型与WASM…";
   const promise = new Promise((resolve, reject) => {
     workerResolve = resolve;
@@ -367,7 +380,7 @@ function ensureEngine() {
         workerResolve = null;
         workerReject = null;
         done?.();
-        renderDiagnostics();
+        renderDiagnostics(true);
         cameraUI();
         return;
       }
@@ -801,7 +814,7 @@ function stopCamera(
     : "输入已停止";
   $("#inference-rate").textContent = "— fps";
   cameraUI();
-  renderDiagnostics();
+  renderDiagnostics(true);
   inline(reason, error);
   message(reason, error);
   if (hadInput)
@@ -1188,6 +1201,7 @@ if (window.pinkDesktop) {
 addEventListener("pagehide", () => {
   clearInterval(sessionHeartbeat);
   clearInterval(diagnosticsTimer);
+  document.removeEventListener?.("visibilitychange", onDiagnosticsVisibility);
   studio?.dispose();
   modelControls?.dispose();
   lazyPreview.dispose();
@@ -1285,7 +1299,9 @@ studioShell = mountStudioShell({
   doc: document,
   win: window,
   lazyPreview,
-  onNavigate: () => {
+  onNavigate: (view) => {
+    diagnosticsView = view;
+    renderDiagnostics(true);
     lastControlVisual = "";
     if (state) updateState(state);
   },
