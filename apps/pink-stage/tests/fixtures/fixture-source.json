@@ -1,0 +1,8 @@
+{
+  "source": "https://cdn.jsdelivr.net/gh/scikit-image/scikit-image@v0.22.0/skimage/data/astronaut.png",
+  "sha256": "88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5",
+  "bytes": 791555,
+  "subject": "NASA astronaut Eileen Collins, public test fixture; not user camera",
+  "license_source": "https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.astronaut",
+  "note": "NASA public domain image, bundled only as local test fixture; not a model or user camera frame"
+}

@@ -1,0 +1,26 @@
+# Local state, keys, cameras and model imports
+**/state/
+**/node_modules/
+**/__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+**/.venv/
+**/venv/
+**/assets/face_landmarker.task
+.cache/
+.archify/
+output/
+exports/
+tools/electron-*/
+tools/scrcpy-*/
+*.log
+*.partial
+.DS_Store
+Thumbs.db
+# Sensitive/private material is never a source asset
+*.pem
+*.key
+*credentials*.json
+# Only curated evidence and screenshots belong under docs

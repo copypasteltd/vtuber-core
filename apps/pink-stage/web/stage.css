@@ -1,0 +1,309 @@
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent !important;
+}
+body {
+  font-family: system-ui, "Microsoft YaHei", sans-serif;
+}
+#actor {
+  position: absolute;
+  left: 82%;
+  top: 100%;
+  width: clamp(140px, 30vw, 440px);
+  height: clamp(240px, 50vw, 740px);
+  transform: translate(-50%, -100%);
+  transform-origin: 50% 100%;
+  touch-action: none;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#stage-status {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  max-width: 90vw;
+  padding: 8px 12px;
+  margin: 0;
+  color: #faecef;
+  background: #522c3b;
+  border-radius: 6px;
+  font-size: 13px;
+  pointer-events: none;
+}
+#stage-status:empty {
+  display: none;
+}
+#desktop-handle {
+  display: none;
+}
+.desktop #actor {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: none !important;
+}
+.desktop[data-editable="true"] #desktop-handle {
+  display: block;
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 7px;
+  z-index: 2;
+  padding: 8px;
+  border: 1px dashed #c66d8b;
+  background: #fff0f5d9;
+  border-radius: 5px;
+  color: #61364b;
+  text-align: center;
+  font-size: 12px;
+}
+html:not(.desktop) body.editing #actor {
+  outline: 1px dashed #be5e7d;
+  cursor: grab;
+}
+html:not(.desktop) body.editing #actor:active {
+  cursor: grabbing;
+}
+html:not(.desktop) body.editing #actor:after {
+  content: "拖动人物调整位置";
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  transform: translateX(-50%);
+  padding: 5px 9px;
+  color: #7c3453;
+  background: #fff4f9d9;
+  white-space: nowrap;
+  font-size: 11px;
+  border-radius: 4px;
+}
+[hidden] {
+  display: none !important;
+}
+html.desktop {
+  --edit-rose: #b23d6c;
+  --edit-paper: #fff8fc;
+}
+html.desktop:not([data-pink-desktop-locked="false"]) #desktop-editor {
+  display: none !important;
+}
+html.desktop[data-pink-desktop-locked="false"] #actor {
+  cursor: grab;
+  user-select: none;
+}
+html.desktop[data-pink-desktop-locked="false"] #actor:active {
+  cursor: grabbing;
+}
+#desktop-editor {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  font:
+    12px/1.4 "Segoe UI",
+    "Microsoft YaHei",
+    sans-serif;
+  user-select: none;
+  color: #4b2435;
+}
+.desktop-edit-frame {
+  position: absolute;
+  inset: 6px;
+  border: 2px solid var(--edit-rose);
+  border-radius: 10px;
+  background: linear-gradient(135deg, #be4b7410, transparent 60%);
+  box-shadow: inset 0 0 0 1px #fff9;
+}
+#desktop-toolbar {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 38px;
+  padding: 3px 5px;
+  border: 1px solid #d9a0b7;
+  border-radius: 9px;
+  background: #fff8fcf2;
+  box-shadow: 0 3px 12px #31101b20;
+  pointer-events: auto;
+}
+#desktop-toolbar button {
+  font:
+    600 12px/1.2 "Segoe UI",
+    "Microsoft YaHei",
+    sans-serif;
+  min-width: 30px;
+  height: 32px;
+  padding: 4px 6px;
+  border: 1px solid #d9b4c4;
+  border-radius: 6px;
+  background: #fff;
+  color: #53273b;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+#desktop-toolbar button:hover {
+  background: #fbe5ef;
+  border-color: #b23d6c;
+}
+#desktop-toolbar button:focus-visible,
+.resize-handle:focus-visible {
+  outline: 3px solid #803154;
+  outline-offset: 2px;
+}
+#desktop-lock-here {
+  margin-left: auto;
+  background: #a13b64 !important;
+  color: white !important;
+  border-color: #a13b64 !important;
+}
+.desktop-move-label {
+  flex: 1;
+  min-width: 24px;
+  cursor: grab;
+  touch-action: none;
+  white-space: nowrap;
+}
+#avatar-zoom {
+  font:
+    11px/1.2 Consolas,
+    monospace;
+  text-align: center;
+  min-width: 34px;
+}
+#desktop-edit-info {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5px 8px;
+  background: #fff9fcdf;
+  border-radius: 7px;
+  font-size: 11px;
+  text-align: center;
+  pointer-events: none;
+}
+#desktop-edit-info output {
+  font-family: Consolas, monospace;
+  font-weight: 600;
+}
+.resize-handle {
+  background: #b23d6c08;
+  position: absolute;
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-app-region: no-drag;
+}
+.edge-n,
+.edge-s {
+  height: 14px;
+  left: 22px;
+  right: 22px;
+  cursor: ns-resize;
+}
+.edge-n {
+  top: 0;
+}
+.edge-s {
+  bottom: 0;
+}
+.edge-w,
+.edge-e {
+  width: 14px;
+  top: 22px;
+  bottom: 22px;
+  cursor: ew-resize;
+}
+.edge-w {
+  left: 0;
+}
+.edge-e {
+  right: 0;
+}
+.corner-nw,
+.corner-ne,
+.corner-sw,
+.corner-se {
+  width: 22px;
+  height: 22px;
+  z-index: 3;
+}
+.corner-nw,
+.corner-se {
+  cursor: nwse-resize;
+}
+.corner-ne,
+.corner-sw {
+  cursor: nesw-resize;
+}
+.corner-nw {
+  left: 0;
+  top: 0;
+}
+.corner-ne {
+  right: 0;
+  top: 0;
+}
+.corner-sw {
+  left: 0;
+  bottom: 0;
+}
+.corner-se {
+  right: 0;
+  bottom: 0;
+}
+.corner-nw:after,
+.corner-ne:after,
+.corner-sw:after,
+.corner-se:after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 2px solid white;
+  background: var(--edit-rose);
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--edit-rose);
+}
+#desktop-edit-status {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 58px;
+  margin: 0;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: #fff7facf;
+  color: #8a224c;
+}
+#desktop-edit-status:empty {
+  display: none;
+}
+@media (max-width: 230px) {
+  .desktop-move-label {
+    display: none;
+  }
+  #desktop-toolbar {
+    gap: 2px;
+    padding: 2px;
+  }
+  #desktop-toolbar button {
+    min-width: 26px;
+    padding: 4px;
+  }
+  #desktop-edit-info span {
+    display: none;
+  }
+}

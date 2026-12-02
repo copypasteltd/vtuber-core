@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pink Sakura · Transparent Stage</title>
+    <link rel="stylesheet" href="/web/stage.css" />
+  </head>
+  <body>
+    <div id="actor">
+      <canvas id="avatar" aria-label="Pink Sakura 透明人物舞台"></canvas>
+    </div>
+    <section id="desktop-editor" aria-label="桌面 Live2D 编辑器" hidden>
+      <div class="desktop-edit-frame" aria-hidden="true"></div>
+      <div id="desktop-toolbar" role="toolbar" aria-label="人物与窗口调整">
+        <span data-editor-move title="按住拖动位置" class="desktop-move-label"
+          >拖动</span
+        >
+        <button
+          id="avatar-smaller"
+          type="button"
+          aria-label="缩小人物"
+          title="缩小人物"
+        >
+          −
+        </button>
+        <output id="avatar-zoom" aria-label="人物缩放">100%</output>
+        <button
+          id="avatar-larger"
+          type="button"
+          aria-label="放大人物"
+          title="放大人物"
+        >
+          +
+        </button>
+        <button
+          id="desktop-lock-here"
+          type="button"
+          title="锁定并鼠标穿透 · Ctrl+Alt+L 重新解锁"
+        >
+          锁定
+        </button>
+      </div>
+      <div id="desktop-edit-info">
+        <output id="desktop-bounds-info">拖动人物移动 · 拖边框调整窗口</output
+        ><span>滚轮缩放人物 · 方向键微移 · Esc 锁定</span>
+      </div>
+      <div
+        class="resize-handle edge-n"
+        data-resize="n"
+        role="separator"
+        tabindex="0"
+        aria-label="调整上边框"
+        aria-orientation="horizontal"
+      ></div>
+      <div
+        class="resize-handle edge-s"
+        data-resize="s"
+        role="separator"
+        tabindex="0"
+        aria-label="调整下边框"
+        aria-orientation="horizontal"
+      ></div>
+      <div
+        class="resize-handle edge-w"
+        data-resize="w"
+        role="separator"
+        tabindex="0"
+        aria-label="调整左边框"
+        aria-orientation="vertical"
+      ></div>
+      <div
+        class="resize-handle edge-e"
+        data-resize="e"
+        role="separator"
+        tabindex="0"
+        aria-label="调整右边框"
+        aria-orientation="vertical"
+      ></div>
+      <div
+        class="resize-handle corner-nw"
+        data-resize="nw"
+        role="button"
+        tabindex="0"
+        aria-label="调整左上角"
+      ></div>
+      <div
+        class="resize-handle corner-ne"
+        data-resize="ne"
+        role="button"
+        tabindex="0"
+        aria-label="调整右上角"
+      ></div>
+      <div
+        class="resize-handle corner-sw"
+        data-resize="sw"
+        role="button"
+        tabindex="0"
+        aria-label="调整左下角"
+      ></div>
+      <div
+        class="resize-handle corner-se"
+        data-resize="se"
+        role="button"
+        tabindex="0"
+        aria-label="调整右下角"
+      ></div>
+      <p id="desktop-edit-status" role="status" aria-live="polite"></p>
+    </section>
+    <script type="module" src="/web/desktop-editor.mjs"></script>
+    <p id="stage-status" role="status">正在加载 Pink Sakura…</p>
+    <script type="module" src="/web/stage.mjs"></script>
+  </body>
+</html>

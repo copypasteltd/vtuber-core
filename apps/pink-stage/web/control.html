@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pink Stage · 演出控制台</title>
+    <link rel="stylesheet" href="/web/control.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#"
+        ><span class="brand-mark" aria-hidden="true">P<span>·</span></span
+        ><span>Pink Stage<small>SAKURA / LOCAL STUDIO</small></span></a
+      >
+      <div class="system-status">
+        <i id="live-dot"></i
+        ><span id="overall-status">本地控制台 · 相机未开启</span>
+      </div>
+      <button id="reset" class="subtle">重置人物</button>
+    </header>
+    <main>
+      <section class="studio">
+        <div class="section-top">
+          <div>
+            <span class="eyebrow">LIVE2D WORKSPACE</span>
+            <h1>你的舞台，你的位置。</h1>
+          </div>
+          <span class="model-badge"
+            ><span id="model-label">Pink Sakura</span>
+            <span id="model-param-count">41 PARAM</span></span
+          >
+        </div>
+        <div class="preview-frame">
+          <iframe
+            id="preview"
+            title="Pink Sakura 人物舞台预览"
+            allow="camera 'none'; microphone 'none'"
+          ></iframe
+          ><span class="frame-label">透明舞台预览 · 不含相机原画面</span>
+          <div id="preview-loading" role="status">
+            人物预览未加载，避免占用第二份模型内存。需要调整网页/OBS构图时勾选“显示预览”。
+          </div>
+        </div>
+        <div class="preview-toolbar">
+          <span><i id="stage-dot"></i><b id="stage-state">渲染连接中</b></span
+          ><label><input id="preview-toggle" type="checkbox" /> 显示预览</label
+          ><button id="open-stage" class="subtle">打开透明舞台 ↗</button>
+        </div>
+        <section class="panel expressions">
+          <div class="panel-title">
+            <h2>表情与手势</h2>
+            <button id="clear-expression" class="text-button">清除表情</button>
+          </div>
+          <div id="expressions" class="expression-grid"></div>
+          <div class="gesture-row">
+            <button data-motion="HandToChin">托下巴 <kbd>1</kbd></button
+            ><button data-motion="FingerHeart">指尖比心 <kbd>2</kbd></button
+            ><button data-motion="Wave">挥手 <kbd>3</kbd></button
+            ><button data-motion="HandDown">安全放下 <kbd>0</kbd></button>
+          </div>
+          <p class="hint">
+            数字键在控制台前台生效。手势可与脸捕并行；切换时先安全降臂。
+          </p>
+        </section>
+      </section>
+      <aside class="controls">
+        <section class="panel camera-panel">
+          <div class="panel-title">
+            <div>
+              <span class="eyebrow">INPUT / 摄像头</span>
+              <h2>面部驱动</h2>
+            </div>
+            <span id="privacy-pill" class="pill">未开启</span>
+          </div>
+          <label class="field-label" for="camera-select"
+            >原始画面来源（手机 / Windows）</label
+          >
+          <div class="select-row">
+            <select id="camera-select">
+              <option value="phone:rear" selected>
+                小米 12X 后置摄像头 · USB/ADB（推荐）
+              </option></select
+            ><button
+              id="refresh-cameras"
+              class="icon-button"
+              aria-label="刷新摄像头列表"
+            >
+              ↻
+            </button>
+          </div>
+          <p id="camera-device-note" class="hint">
+            默认使用USB小米后摄；勾选“连接并显示原始输入”即可看画面，不必先启动面捕。
+          </p>
+          <div class="camera-actions">
+            <button id="start-camera">开启所选输入面捕</button
+            ><button id="stop-camera" disabled>停止</button>
+          </div>
+          <button id="start-phone" class="wide primary">
+            启动手机后摄并面捕 · 一键接入
+          </button>
+          <button id="start-window" class="wide">
+            备用 WGC 窗口捕获 · 本机暂不兼容</button
+          ><button id="calibrate" class="wide" disabled>
+            校准中性脸 · 正视镜头约 1 秒
+          </button>
+          <p id="calibration-progress" class="hint" role="status">
+            校准尚未开始
+          </p>
+          <div class="tracking-row">
+            <span id="tracking-state">尚未开启摄像头</span
+            ><span id="inference-rate">— fps</span>
+          </div>
+          <div class="meter-grid">
+            <div>
+              <span>左眼</span
+              ><meter id="eye-left" min="0" max="1" value="1"></meter>
+            </div>
+            <div>
+              <span>右眼</span
+              ><meter id="eye-right" min="0" max="1" value="1"></meter>
+            </div>
+            <div>
+              <span>开口</span
+              ><meter id="mouth" min="0" max="1" value="0"></meter>
+            </div>
+          </div>
+          <section class="raw-input-section" aria-label="原始输入与面捕诊断">
+            <div class="raw-input-toolbar">
+              <label class="check-line"
+                ><input
+                  id="show-camera"
+                  type="checkbox"
+                  aria-controls="raw-input-view"
+                />连接并显示摄像头原始输入</label
+              >
+              <label class="check-line"
+                ><input id="mirror-camera" type="checkbox" />仅预览镜像</label
+              >
+            </div>
+            <button id="preview-reconnect" class="wide" type="button">
+              连接 / 重试原始画面（不启动面捕）
+            </button>
+            <p class="hint">
+              勾选会连接所选摄像头，仅显示视频。关闭勾选会停止仅预览输入；面捕中关闭则只隐藏画面。
+            </p>
+            <div id="raw-input-view" class="raw-input-view" hidden>
+              <canvas
+                id="raw-input-canvas"
+                aria-label="当前送入识别的原始视频帧"
+                hidden
+              ></canvas>
+              <p id="raw-input-empty">
+                正在连接所选视频源，请保持USB连接。首次启动可能需要15秒；不录音、不录像。
+              </p>
+              <span class="raw-input-watermark">仅本机排查 · 不录制</span>
+            </div>
+            <video
+              id="camera-video"
+              autoplay
+              playsinline
+              muted
+              aria-hidden="true"
+              tabindex="-1"
+            ></video>
+            <dl
+              id="input-diagnostics"
+              class="input-diagnostics"
+              aria-label="输入链路诊断"
+            >
+              <div>
+                <dt>当前输入</dt>
+                <dd id="diag-source">未选择输入</dd>
+              </div>
+              <div>
+                <dt>输入画面</dt>
+                <dd id="diag-input">尚未收到帧</dd>
+              </div>
+              <div>
+                <dt>识别引擎</dt>
+                <dd id="diag-engine">未载入</dd>
+              </div>
+              <div>
+                <dt>人脸检测</dt>
+                <dd id="diag-faces">等待输入</dd>
+              </div>
+              <div>
+                <dt>参数传递</dt>
+                <dd id="diag-relay">尚未发送</dd>
+              </div>
+            </dl>
+            <p
+              id="camera-inline-status"
+              class="camera-inline-status"
+              role="status"
+              aria-live="polite"
+            >
+              先选择来源，再勾选“连接并显示原始输入”直接看画面；确认画面后再开启面捕。
+            </p>
+          </section>
+          <p class="privacy-note">
+            本机推理 ·
+            不录音、不录像、不上传人脸。勾选原始预览会连接所选摄像头；面捕需另行点击开启。
+          </p>
+          <details>
+            <summary>无相机检查</summary>
+            <button id="warm-engine">检查本地识别引擎</button
+            ><button id="simulate">模拟脸部通道 · 5 秒</button>
+            <p id="engine-state" class="hint">引擎未载入</p>
+          </details>
+        </section>
+        <section
+          id="models-panel"
+          class="panel models-panel"
+          aria-labelledby="models-title"
+        >
+          <div class="panel-title">
+            <h2 id="models-title">Live2D 角色库</h2>
+            <button id="models-refresh">刷新</button>
+          </div>
+          <p id="models-active" class="hint">当前：Pink Sakura</p>
+          <label class="field-label" for="models-select">角色</label
+          ><select id="models-select">
+            <option value="pink-sakura">Pink Sakura · 内置</option>
+          </select>
+          <p id="models-detail" class="hint">正在读取角色资源…</p>
+          <p id="models-license" class="hint">请遵守作者许可。</p>
+          <div class="settings-actions">
+            <button id="models-activate" class="primary">切换到所选角色</button
+            ><button id="models-export">导出所选模型ZIP</button
+            ><button id="models-delete">删除导入副本</button>
+          </div>
+          <div class="settings-actions">
+            <button id="models-zip">导入模型ZIP</button
+            ><button id="models-native">从本机.model3.json导入</button
+            ><input
+              id="models-file"
+              type="file"
+              accept=".zip,application/zip"
+              hidden
+            />
+          </div>
+          <details>
+            <summary>包内有多个模型入口？</summary>
+            <label class="field-label" for="models-entry"
+              >本次ZIP入口相对路径（可选）</label
+            ><input
+              id="models-entry"
+              type="text"
+              maxlength="500"
+              placeholder="例如：角色目录/角色.model3.json"
+            />
+          </details>
+          <label class="field-label" for="models-motion">当前角色动作</label>
+          <div class="select-row">
+            <select id="models-motion">
+              <option value="">等待角色载入</option></select
+            ><button id="models-play-motion">播放动作</button>
+          </div>
+          <p
+            id="models-feedback"
+            class="settings-feedback"
+            role="status"
+            aria-live="polite"
+          >
+            支持Cubism
+            3/4/5可播放模型：.model3.json、.moc3及完整贴图等资源。ZIP上限128MiB。不能将.moc3反向还原为.cmo3工程。
+          </p>
+        </section>
+        <section class="panel tuning-panel" aria-labelledby="tuning-title">
+          <div class="panel-title">
+            <h2 id="tuning-title">面捕调节</h2>
+            <span class="pill">仅本机保存</span>
+          </div>
+          <p class="hint">
+            默认与原面捕一致。先校准，再少量调整幅度；不会改变预设手势或开关相机。
+          </p>
+          <details id="tuning-details">
+            <summary>灵敏度、平滑与识别负载</summary>
+            <div class="settings-grid">
+              <label class="range-label" for="tuning-headGain"
+                ><span>头部动作幅度</span
+                ><output id="tuning-headGain-value">100%</output></label
+              ><input
+                id="tuning-headGain"
+                type="range"
+                min="0.5"
+                max="2"
+                step="0.05"
+                value="1"
+              />
+              <label class="range-label" for="tuning-mouthGain"
+                ><span>张嘴幅度</span
+                ><output id="tuning-mouthGain-value">100%</output></label
+              ><input
+                id="tuning-mouthGain"
+                type="range"
+                min="0.5"
+                max="2"
+                step="0.05"
+                value="1"
+              />
+              <label class="range-label" for="tuning-gazeGain"
+                ><span>视线幅度</span
+                ><output id="tuning-gazeGain-value">100%</output></label
+              ><input
+                id="tuning-gazeGain"
+                type="range"
+                min="0.5"
+                max="2"
+                step="0.05"
+                value="1"
+              />
+              <label class="range-label" for="tuning-smoothing"
+                ><span>平滑强度（高＝更稳、更慢）</span
+                ><output id="tuning-smoothing-value">100%</output></label
+              ><input
+                id="tuning-smoothing"
+                type="range"
+                min="0.5"
+                max="2"
+                step="0.05"
+                value="1"
+              />
+              <label class="range-label" for="tuning-mouthDeadzone"
+                ><span>闭嘴死区</span
+                ><output id="tuning-mouthDeadzone-value">2%</output></label
+              ><input
+                id="tuning-mouthDeadzone"
+                type="range"
+                min="0"
+                max="0.2"
+                step="0.005"
+                value="0.015"
+              />
+              <label class="range-label" for="tuning-targetFps"
+                ><span>目标识别帧率上限</span
+                ><output id="tuning-targetFps-value">25 fps</output></label
+              ><input
+                id="tuning-targetFps"
+                type="range"
+                min="10"
+                max="30"
+                step="1"
+                value="25"
+              />
+            </div>
+          </details>
+          <div class="settings-actions">
+            <button id="tuning-save" class="primary">保存面捕调节</button
+            ><button id="tuning-reset">恢复默认</button>
+          </div>
+          <p
+            id="tuning-feedback"
+            class="settings-feedback"
+            role="status"
+            aria-live="polite"
+          >
+            调节后点保存，当前及下次面捕使用相同参数。
+          </p>
+        </section>
+        <section class="panel profiles-panel" aria-labelledby="profiles-title">
+          <div class="panel-title">
+            <h2 id="profiles-title">场景配置</h2>
+            <button id="profile-refresh" type="button">刷新</button>
+          </div>
+          <label class="field-label" for="profile-select">已保存配置</label
+          ><select id="profile-select">
+            <option value="">正在载入配置…</option>
+          </select>
+          <label class="field-label" for="profile-name">配置名称</label
+          ><input
+            id="profile-name"
+            type="text"
+            maxlength="40"
+            placeholder="例如：游戏右下角 / 聊天半身"
+            autocomplete="off"
+          />
+          <div class="settings-actions">
+            <button id="profile-save" class="primary">另存当前配置</button
+            ><button id="profile-update">更新所选</button
+            ><button id="profile-delete">删除所选</button>
+          </div>
+          <p class="hint">
+            只保存布局、缩放、锁定和面捕调节。应用范围独立；不保存人脸、不打开相机。
+          </p>
+          <div class="profile-scope-actions">
+            <button id="profile-stage">应用到 OBS / 网页舞台</button
+            ><button id="profile-tuning">仅应用面捕参数</button
+            ><button id="profile-desktop">仅应用桌面窗口</button>
+          </div>
+          <p
+            id="profile-feedback"
+            class="settings-feedback"
+            role="status"
+            aria-live="polite"
+          >
+            选择配置不会立即移动人物，请明确应用范围。
+          </p>
+        </section>
+        <section class="panel resource-panel" aria-labelledby="resource-title">
+          <div class="panel-title">
+            <h2 id="resource-title">资源与画质</h2>
+            <span class="pill">不修改源模型</span>
+          </div>
+          <label class="field-label" for="resource-mode">播放模式</label>
+          <div class="select-row">
+            <select id="resource-mode">
+              <option value="low">低资源（推荐）</option>
+              <option value="balanced">均衡</option>
+              <option value="quality">高画质</option></select
+            ><button id="resource-save">应用</button>
+          </div>
+          <p id="resource-feedback" class="hint" role="status">
+            低资源：桌面贴图24MiB预算，活动最高30fps、空闲10fps。切换模式会重载人物，导出模型不降质。
+          </p>
+          <p class="hint">
+            控制台人物预览按需加载，关闭即释放。桌面人物隐藏后暂停绘制；游戏获得焦点不停止面捕。
+          </p>
+        </section>
+        <section
+          class="panel performance-panel"
+          aria-labelledby="performance-title"
+        >
+          <div class="panel-title">
+            <h2 id="performance-title">运行诊断</h2>
+            <button id="copy-diagnostics">复制摘要</button>
+          </div>
+          <dl class="input-diagnostics">
+            <div>
+              <dt>输入帧率</dt>
+              <dd id="perf-input-fps">0 fps</dd>
+            </div>
+            <div>
+              <dt>识别帧率</dt>
+              <dd id="perf-inference-fps">0 fps</dd>
+            </div>
+            <div>
+              <dt>推理均值 / P95</dt>
+              <dd id="perf-compute">等待识别</dd>
+            </div>
+            <div>
+              <dt>识别往返均值</dt>
+              <dd id="perf-roundtrip">—</dd>
+            </div>
+            <div>
+              <dt>参数传递均值</dt>
+              <dd id="perf-relay">—</dd>
+            </div>
+            <div>
+              <dt>跳过的识别帧</dt>
+              <dd id="perf-skipped">0</dd>
+            </div>
+            <div>
+              <dt>未检测到脸</dt>
+              <dd id="perf-no-face">—</dd>
+            </div>
+            <div>
+              <dt>本次输入时长</dt>
+              <dd id="perf-uptime">0 秒</dd>
+            </div>
+          </dl>
+          <p id="perf-feedback" class="hint" role="status">
+            P95
+            是近期95%样本不超过的耗时；跳帧不等于识别故障。摘要不含图像、关键点和访问密钥。
+          </p>
+        </section>
+        <section class="panel layout-panel">
+          <div class="panel-title">
+            <div>
+              <span class="eyebrow">STAGE / 位置</span>
+              <h2>固定你的出镜区域</h2>
+            </div>
+            <button id="layout-lock" class="lock-button" aria-pressed="true">
+              已锁定
+            </button>
+          </div>
+          <label class="range-label" for="layout-x"
+            ><span>横向位置</span
+            ><output id="layout-x-value">82%</output></label
+          ><input
+            id="layout-x"
+            type="range"
+            min="0"
+            max="100"
+            value="82"
+          /><label class="range-label" for="layout-y"
+            ><span>底部位置</span
+            ><output id="layout-y-value">100%</output></label
+          ><input
+            id="layout-y"
+            type="range"
+            min="0"
+            max="100"
+            value="100"
+          /><label class="range-label" for="layout-scale"
+            ><span>人物大小</span
+            ><output id="layout-scale-value">100%</output></label
+          ><input
+            id="layout-scale"
+            type="range"
+            min="25"
+            max="250"
+            value="100"
+          />
+          <div class="preset-row">
+            <button data-preset="left">左下角</button
+            ><button data-preset="right">右下角</button
+            ><button data-preset="center">居中</button>
+          </div>
+          <label class="field-label" for="crop">出镜构图</label
+          ><select id="crop">
+            <option value="full">全身</option>
+            <option value="half">半身 · 放大上半身</option>
+          </select>
+          <p class="hint">
+            解锁后可在预览里拖动。OBS 中还需锁定对应的浏览器来源。
+          </p>
+        </section>
+        <section class="panel desktop-panel">
+          <div class="panel-title">
+            <h2>桌面悬浮</h2>
+            <span id="desktop-state" class="pill">网页模式</span>
+          </div>
+          <div class="desktop-actions">
+            <button id="desktop-show" disabled>显示</button
+            ><button id="desktop-hide" disabled>隐藏</button
+            ><button id="desktop-lock" disabled>锁定穿透</button
+            ><button id="desktop-unlock" disabled>解锁调整</button>
+          </div>
+          <div class="desktop-size-row">
+            <label
+              >宽度
+              <input
+                id="desktop-width"
+                type="number"
+                min="180"
+                max="1200"
+                value="360" /></label
+            ><label
+              >高度
+              <input
+                id="desktop-height"
+                type="number"
+                min="240"
+                max="1600"
+                value="620" /></label
+            ><button id="desktop-resize" disabled>应用</button>
+          </div>
+          <p class="hint">
+            桌面版支持置顶、鼠标穿透。<kbd>Ctrl Alt L</kbd> 锁定切换，<kbd
+              >Ctrl Alt H</kbd
+            >
+            恢复显示。
+          </p>
+        </section>
+        <section class="panel obs-panel">
+          <div class="panel-title">
+            <h2>OBS 接入</h2>
+            <button id="copy-stage">复制舞台地址</button>
+          </div>
+          <p>
+            添加“浏览器”来源，尺寸设为
+            <b>1920 × 1080</b>，粘贴地址，再锁定来源。
+          </p>
+          <p class="hint">
+            关闭“不显示时关闭来源”和“场景激活时刷新”。游戏用“游戏采集”；不要把相机预览或控制台加入直播。
+          </p>
+          <code id="stage-url">本地舞台地址准备中</code>
+        </section>
+      </aside>
+      <section class="feedback" aria-live="polite">
+        <span id="message">准备就绪。先调整人物位置，再选择摄像头。</span>
+      </section>
+    </main>
+    <footer>
+      <span id="model-attribution"
+        >Pink Sakura / Ariakage · CC BY 4.0 · AI 辅助美术已披露</span
+      ><span>Mochi2D 0.24.1 + MediaPipe · 本地演出工具</span>
+    </footer>
+    <script type="module" src="/web/control.mjs"></script>
+  </body>
+</html>

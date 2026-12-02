@@ -1,0 +1,34 @@
+# Changelog / 更新日志
+
+All notable changes are documented here. Entries follow Keep a Changelog and semantic versioning. English and Chinese describe the same release scope.
+
+## [Unreleased]
+
+### Planned / 计划
+
+- Physical rear-camera accuracy and long-duration game/OBS profiling. / 真人后摄准确性与长时间游戏、OBS负载验证。
+- Broader third-party model compatibility and setup usability. / 扩展第三方模型兼容与安装体验。
+
+## [0.1.0] - 2026-12-03
+
+### Added / 新增
+
+- Publishable Windows-native VTuber Core repository with reproducible setup, tests and CI. / 建立可复现安装、测试及CI的Windows原生VTuber Core仓库。
+- Local explicit camera tracking with MediaPipe worker, phone rear-window capture and session ownership. / 提供本地MediaPipe Worker面捕、手机后摄窗口送帧和输入会话所有权。
+- Transparent desktop/OBS stage, eight resize handles, avatar zoom, lock/click-through and shortcuts. / 提供透明桌面与OBS舞台、八向缩放、人物缩放、锁定穿透和快捷键。
+- Model ZIP/native-entry import, role selection, exact runtime export and preserved author notices. / 提供模型ZIP与本机入口导入、角色切换、运行模型包导出并保留许可署名。
+- Saved capture tuning, scoped scene profiles and bounded numeric diagnostics. / 提供可保存面捕调参、分范围场景配置和有界数值诊断。
+- Bilingual documentation, real runtime screenshots, conceptual AI banner, interactive architecture, editable Draw.io and dated planning roadmap. / 提供中英双语说明、真实截图、AI概念Banner、交互架构图、可编辑Draw.io与带日期的计划路线图。
+
+### Performance / 性能
+
+- Corrected MiB texture-budget units; low/balanced/quality modes, adaptive rendering and on-demand preview release. / 修复贴图预算单位，加入低资源、均衡与高画质模式、自适应绘制及按需预览释放。
+- Stream model assets, coalesce diagnostics, skip duplicate phone frames, bound inference bitmap allocation and clean quit helpers. / 流式模型资源、诊断刷新合并、重复手机帧去重、限制识别位图和退出辅助进程清理。
+
+### Validation / 验证
+
+- Historical local integration baseline:118 JavaScript checks,13 package checks;12 actual resource/animation checks,6 native model roundtrip checks. The public repository records its own clean-checkout test results separately. / 历史本机基线：118项JS、13项模型包、12项实际资源动画检查、6项模型往返检查；公开仓库另记干净检出测试结果。
+- Camera/game/OBS performance limits are explicit; no claim of full official Cubism Core equivalence. / 明确相机、游戏与OBS验收边界，不宣称官方Cubism Core完整等价。
+
+[Unreleased]: https://github.com/copypasteltd/vtuber-core/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/copypasteltd/vtuber-core/releases/tag/v0.1.0

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pink Stage · 隔离验收（无摄像头）</title>
+    <link rel="stylesheet" href="/web/control.css" />
+  </head>
+  <body>
+    <style>
+      main {
+        display: block;
+        max-width: 1000px;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font-size: 12px;
+        max-height: 350px;
+        overflow: auto;
+      }
+      iframe {
+        width: 640px;
+        max-width: 100%;
+        height: 480px;
+        background: repeating-conic-gradient(#eee 0 25%, #fff 0 50%) 0/20px 20px;
+        border: 1px solid #ccc;
+        margin-top: 20px;
+      }
+      #status {
+        overflow-wrap: anywhere;
+      }
+    </style>
+    <main>
+      <section>
+        <h1>Pink Stage 隔离验收</h1>
+        <p>公开NASA图片与合成输入，不申请摄像头/麦克风。</p>
+        <button id="run">运行正向识别与舞台验收</button>
+        <p id="status" role="status">等待启动</p>
+        <pre id="result"></pre>
+      </section>
+      <section>
+        <iframe
+          id="stage"
+          title="隔离透明舞台"
+          width="640"
+          height="480"
+        ></iframe>
+      </section>
+    </main>
+    <script type="module" src="/acceptance/runner.mjs"></script>
+  </body>
+</html>

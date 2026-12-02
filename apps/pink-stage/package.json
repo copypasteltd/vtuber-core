@@ -1,0 +1,24 @@
+{
+  "name": "pink-stage",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local Pink Sakura fixed stage and explicit camera controller",
+  "license": "MIT",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node ../../scripts/test.mjs",
+    "desktop": "node run-desktop.mjs",
+    "setup": "node ../../scripts/setup.mjs"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "1.2.3",
+    "electron": "45.6.0"
+  },
+  "devDependencies": {
+    "prettier": "3.6.2"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
