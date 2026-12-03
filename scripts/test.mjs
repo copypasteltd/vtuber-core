@@ -82,6 +82,10 @@ try {
       env: { ...env, PINK_STAGE_TEST_SERVER_RECORD: recordFile },
     });
   }
+  if (!flags.includes("--python-only")) {
+    const releaseTests=(await readdir(resolve(root,"tests"))).filter(file=>file.endsWith(".test.mjs")).sort();
+    if(releaseTests.length)await run(process.execPath,["--test","--test-concurrency=1",...releaseTests.map(file=>resolve(root,"tests",file))]);
+  }
   await run(python, ['-B', '-m', 'unittest', 'discover', '-s', resolve(app, 'tests'), '-p', 'test_*.py', '-v']);
 } catch (error) {
   console.error(error.message);

@@ -52,6 +52,10 @@ test('unpacked Windows portable launches offline, locks early and cleans owned s
     const smoke = await waitUntil(async()=>JSON.parse(await readFile(join(state,'portable-smoke.json'),'utf8')));
     assert.equal(smoke.ok,true); assert.equal(smoke.modelReady,true); assert.equal(smoke.cameraStopped,true); assert.equal(smoke.phoneRunning,false); assert.equal(smoke.windows,2); assert.equal(smoke.runAsNode,false); assert.equal(smoke.bundledPython,true);
     assert.equal(smoke.electron,'45.6.0'); assert.equal(smoke.appPid,main.pid);
+    const iconCheck=spawnSync(python,["-I","-B",resolve("scripts/release/check-window-icon.py"),"--pid",String(main.pid),"--icon",join(packageDir,"resources/app/apps/pink-stage/desktop/app.ico")],{encoding:"utf8",windowsHide:true});
+    assert.equal(iconCheck.status,0,iconCheck.stdout+iconCheck.stderr);
+    const nativeIcon=JSON.parse(iconCheck.stdout);assert.equal(nativeIcon.matched,true);assert.ok(nativeIcon.matchingWindows>=1);
+    console.log("Portable icon evidence: "+iconCheck.stdout.trim());
     serverPid = smoke.servicePid; origin = smoke.url;
     assert.notEqual(new URL(origin).port,'18765');
     const record = JSON.parse(await readFile(join(state,'server.json'),'utf8'));

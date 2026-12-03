@@ -89,7 +89,7 @@ VTuber Core 整合本机控制台、非官方 Mochi2D 播放运行时、MediaPip
 
 直接使用桌面版可进入[Releases](https://github.com/copypasteltd/vtuber-core/releases/latest)，下载 Windows x64 ZIP 和 SHA256SUMS，校验后完整解压，双击 **VTuber Core.exe**。resources 文件夹必须保留在程序旁，Node.js/Python 已内置；下方源码安装步骤用于开发。手机后摄仍需可选的外部 ADB/scrcpy。程序未代码签名，Windows 可能提示未知发布者。本机设置默认保存至 **%LOCALAPPDATA%/VTuberCore**。
 
-[0.2.0 发布说明](docs/releases/v0.2.0.md) · [版本验证记录](docs/evidence/v0.2.0-validation.json)
+[0.2.1 发布说明](docs/releases/v0.2.1.md) · [版本验证记录](docs/evidence/v0.2.1-validation.json)
 
 ## 快速开始
 

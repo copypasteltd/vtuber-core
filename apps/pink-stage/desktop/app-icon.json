@@ -1,0 +1,18 @@
+{
+  "source": "tray.png",
+  "sourceSha256": "09848e698eed1ed9c65d9b3b6edd64a18387a33338278e437c57d8168ee5feaf",
+  "method": "Existing tray artwork, preserved32px pixels; Lanczos resampling for other sizes. No new design or AI generation.",
+  "sizes": [
+    16,
+    20,
+    24,
+    32,
+    40,
+    48,
+    64,
+    128,
+    256
+  ],
+  "icoSha256": "a58aeb811deacd0c40ed8617cf706d8195068e6cced98360d1fe2b438e8c32b2",
+  "license": "Same repository MIT integration artwork as original tray icon"
+}

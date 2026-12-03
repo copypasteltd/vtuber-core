@@ -42,6 +42,8 @@ function startupTrace(phase) {
 }
 startupTrace("module-loaded");
 const PRELOAD = path.join(__dirname, "preload.cjs");
+const APP_ICON = path.join(__dirname, process.platform === "win32" ? "app.ico" : "app-icon.png");
+if (process.platform === "win32") app.setAppUserModelId("copypasteltd.VTuberCore");
 const RUNTIME_STATUS = path.join(USER_DATA, "runtime-status.json");
 const PHONE_REAR_WINDOW =
   process.env.PINK_STAGE_PHONE_WINDOW_TITLE || "Phone Rear Camera - VTuber Core";
@@ -625,7 +627,7 @@ function editorMenu() {
 function createTray() {
   if (tray || NATIVE_ACCEPTANCE) return;
   tray = new Tray(nativeImage.createFromPath(path.join(__dirname, "tray.png")));
-  tray.setToolTip("Pink Stage · Ctrl+Alt+L 解锁 / 锁定");
+  tray.setToolTip("VTuber Core · Ctrl+Alt+L 解锁 / 锁定");
   tray.on("right-click", () => tray.popUpContextMenu(editorMenu()));
   tray.on("click", () => {
     setVisible(true);
@@ -1241,7 +1243,8 @@ function createWindows(desktopSession) {
   const width = Math.min(1280, Math.max(1, workArea.width - 32));
   const height = Math.min(860, Math.max(1, workArea.height - 32));
   controlWindow = new BrowserWindow({
-    title: "Pink Stage Control",
+    title: "VTuber Core Studio",
+    icon: APP_ICON,
     width,
     height,
     minWidth: Math.min(900, width),
@@ -1256,7 +1259,8 @@ function createWindows(desktopSession) {
     webPreferences: preferences(desktopSession, "control"),
   });
   overlayWindow = new BrowserWindow({
-    title: "Pink Stage Overlay",
+    title: "VTuber Core Overlay",
+    icon: APP_ICON,
     ...lastBounds,
     show: false,
     transparent: true,
@@ -1275,6 +1279,8 @@ function createWindows(desktopSession) {
   });
   controlWindow.setMenu(null);
   overlayWindow.setMenu(null);
+  for (const window of [controlWindow, overlayWindow])
+    window.on("page-title-updated", event => event.preventDefault());
   overlayWindow.setAlwaysOnTop(true, "floating");
   protectNavigation(controlWindow, "control");
   protectNavigation(overlayWindow, "overlay");

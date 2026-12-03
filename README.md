@@ -93,7 +93,7 @@ Use **Alt+1–5** to switch tasks. Native title-bar double-click toggles maximiz
 
 For a ready-to-run desktop build, open [Releases](https://github.com/copypasteltd/vtuber-core/releases/latest), download the Windows x64 ZIP and SHA256SUMS, verify the archive and extract it completely. Open **VTuber Core.exe** and keep its resources folder beside it. Node.js/Python are bundled; source checkout instructions below are for development. Android phone input still requires optional external ADB/scrcpy. The build is unsigned and Windows may show an unknown-publisher warning. Settings are stored under **%LOCALAPPDATA%/VTuberCore**.
 
-[0.2.0 release notes](docs/releases/v0.2.0.md) · [Release validation](docs/evidence/v0.2.0-validation.json)
+[0.2.1 release notes](docs/releases/v0.2.1.md) · [Release validation](docs/evidence/v0.2.1-validation.json)
 
 ## Quick start
 

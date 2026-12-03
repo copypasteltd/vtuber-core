@@ -1,0 +1,89 @@
+{
+  "version": "0.2.1",
+  "scope": "Windows application icon consistency using existing system-tray artwork",
+  "source": {
+    "path": "../../apps/pink-stage/desktop/tray.png",
+    "sha256": "09848e698eed1ed9c65d9b3b6edd64a18387a33338278e437c57d8168ee5feaf",
+    "unchanged": true,
+    "icoSha256": "a58aeb811deacd0c40ed8617cf706d8195068e6cced98360d1fe2b438e8c32b2",
+    "sizes": [
+      16,
+      20,
+      24,
+      32,
+      40,
+      48,
+      64,
+      128,
+      256
+    ]
+  },
+  "exeResources": {
+    "actualElectronUpdatePassed": true,
+    "defaultElectronGroupsRemoved": true,
+    "remainingGroupCount": 1,
+    "remainingIconFrames": 9,
+    "allFramesMatchShippedIco": true,
+    "codeDataBytesPreserved": true,
+    "nonIconResourcesPreserved": true,
+    "allowedLayoutChange": "Dedicated unchanged relocation table follows validated base-relocation directory when .rsrc grows",
+    "unsigned": true,
+    "signedInputRefused": true
+  },
+  "nativeWindows": {
+    "passed": true,
+    "windows": [
+      "VTuber Core Studio",
+      "VTuber Core Overlay"
+    ],
+    "testedSizes": [
+      16,
+      32
+    ],
+    "method": "WM_GETICON/class icon rasterized into bounded native DIB surfaces and compared with shipped ICO at equal size",
+    "largePixelsSha256": "7236bf07278acb555a1709a96ecb8e35979a433dc7db611a608d9760f7048e14",
+    "smallPixelsSha256": "eec1e6f7f82da66705e9c016f4c78a1086d7f29ce4d450042a1779d9d9801cd0"
+  },
+  "portable": {
+    "preflight": {
+      "fileHashesVerified": 334,
+      "lifecycleTests": 3,
+      "failed": 0,
+      "modelReady": true,
+      "modelParameters": 41,
+      "cameraStarted": false,
+      "phoneRunning": false,
+      "externalNodePythonRequired": false,
+      "singleInstance": true,
+      "gracefulShutdown": true,
+      "parentCrashCleanup": true
+    },
+    "formalRelease": "Tag workflow repeats full build, all hashes, EXE icon resource comparison and actual native window/lifecycle checks before public asset upload"
+  },
+  "limits": [
+    "No automatic Explorer restart or icon-cache reset",
+    "Previously pinned shortcuts can retain their old cached icon; re-pin the new EXE if needed",
+    "This is unsigned Windows distribution",
+    "No additional camera/OBS/game/performance claim is established by the icon patch"
+  ],
+  "regression": {
+    "applicationJavaScript": {
+      "passed": 142,
+      "failed": 0
+    },
+    "additionalReleaseTests": {
+      "passed": 8,
+      "failed": 0,
+      "skippedWithoutPackage": 1
+    },
+    "python": {
+      "passed": 18,
+      "failed": 0
+    },
+    "actualPortablePreflight": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    }
+  }
+}

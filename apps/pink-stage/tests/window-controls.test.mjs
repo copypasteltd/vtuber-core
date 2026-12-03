@@ -104,6 +104,7 @@ function mainHarness(workArea = { width: 1920, height: 1040 }) {
     UNSUBSCRIBE: "unsubscribe",
     USER_DATA: "unused",
     PRELOAD: "preload.cjs",
+    APP_ICON: "app.ico",
     OVERLAY_DRAG_CSS: "",
     URL,
     fs: {
@@ -272,6 +273,8 @@ test("frameless control defaults clamp to work area and retain sandbox preferenc
     assert.deepEqual([options.width, options.height], expected);
     assert.equal(options.minWidth, Math.min(900, expected[0]));
     assert.equal(options.minHeight, Math.min(640, expected[1]));
+    assert.equal(options.icon, "app.ico");
+    assert.equal(overlay.options.icon, "app.ico");
     assert.equal(options.frame, false);
     assert.equal(options.transparent, true);
     assert.equal(options.backgroundColor, "#00000000");

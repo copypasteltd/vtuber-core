@@ -9,6 +9,15 @@ All notable changes are documented here. Entries follow Keep a Changelog and sem
 - Physical rear-camera accuracy and long-duration game/OBS profiling. / 真人后摄准确性与长时间游戏、OBS负载验证。
 - Broader third-party model compatibility and setup usability. / 扩展第三方模型兼容与安装体验。
 
+## [0.2.1] - 2026-12-03
+
+### Fixed / 修复
+
+- Reuse the unchanged existing tray artwork for native window/taskbar icons and the executable icon resource; add nine ICO sizes16..256px. / 原托盘图保持不变，统一窗口、任务栏与EXE图标，加入九种尺寸ICO。
+- Replace all default Electron icon groups during Windows packaging; verify raw resource frames and actual running window large/small icon pixels before release. / 发包时清除默认Electron图标组，逐帧核验资源和实际窗口大小图标。
+- Preserve code/data and non-icon resources during atomic icon updates; reject signed inputs and keep the distribution unsigned. / 原子更新保留代码数据及非图标资源，拒绝已签名输入，不冒充代码签名。
+- Stable Windows application identity and native titles; complete self-contained Windows package, manifest, checksums and bilingual release notes. / 固定Windows应用标识与窗口名称，提供完整免安装包、清单、校验和与双语说明。
+
 ## [0.2.0] - 2026-12-03
 
 ### Refined / 改进
@@ -57,6 +66,7 @@ All notable changes are documented here. Entries follow Keep a Changelog and sem
 - Historical local integration baseline:118 JavaScript checks,13 package checks;12 actual resource/animation checks,6 native model roundtrip checks. The public repository records its own clean-checkout test results separately. / 历史本机基线：118项JS、13项模型包、12项实际资源动画检查、6项模型往返检查；公开仓库另记干净检出测试结果。
 - Camera/game/OBS performance limits are explicit; no claim of full official Cubism Core equivalence. / 明确相机、游戏与OBS验收边界，不宣称官方Cubism Core完整等价。
 
-[Unreleased]: https://github.com/copypasteltd/vtuber-core/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/copypasteltd/vtuber-core/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/copypasteltd/vtuber-core/releases/tag/v0.2.1
 [0.2.0]: https://github.com/copypasteltd/vtuber-core/releases/tag/v0.2.0
 [0.1.0]: https://github.com/copypasteltd/vtuber-core/tree/v0.1.0
